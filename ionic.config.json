@@ -1,0 +1,7 @@
+{
+  "name": "doge-test",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
