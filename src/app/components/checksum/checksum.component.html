@@ -24,395 +24,270 @@
   @if (isLoading) {
   <div class="loading-container">
     <ion-spinner name="crescent" color="primary"></ion-spinner>
-    <p>Loading checksum data...</p>
+    <p>Loading data integrity verification...</p>
   </div>
   }
 
-  <!-- Empty State (Only when no data and not loading) -->
-  @if (!isLoading && hasInitialized && checksumData.length === 0 && !showErrorModal && !showNoDataModal) {
-  <div class="empty-state">
-    <ion-card class="empty-card">
-      <ion-card-content>
-        <div class="empty-content">
-          <ion-icon name="shield-checkmark-outline" color="medium" class="empty-icon"></ion-icon>
-          <h3>No Checksum Data Available</h3>
-          <p>Unable to load agency data for verification.</p>
-        </div>
-      </ion-card-content>
-    </ion-card>
-  </div>
-  }
-
-  <!-- Alert -->
-  <ion-alert [isOpen]="showAlert" header="Validation Complete" [message]="alertMessage" [buttons]="['OK']"
-    (didDismiss)="dismissAlert()">
-  </ion-alert>
+  <!-- Error Alert -->
+  <ion-alert [isOpen]="showAlert" header="Error" [message]="alertMessage" [buttons]="['OK']"
+    (didDismiss)="dismissAlert()"></ion-alert>
 
   <!-- Content -->
-  @if (!isLoading && !error && checksumData.length > 0) {
-  <div class="checksum-container">
+  @if (!isLoading) {
+  <div class="content-container">
 
-    <!-- Validation Summary -->
-    <ion-card class="summary-card">
-      <ion-card-header>
-        <ion-card-title>
-          <ion-icon name="shield-checkmark-outline"></ion-icon>
-          Integrity Summary
-        </ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
-        <ion-grid>
-          <ion-row>
-            <ion-col size="12" size-md="4">
-              <div class="integrity-score">
-                <div class="score-circle"
-                  [class]="getIntegrityScore() >= 80 ? 'good' : getIntegrityScore() >= 60 ? 'warning' : 'danger'">
-                  <span class="score-value">{{ getIntegrityScore() }}%</span>
-                  <span class="score-label">Integrity Score</span>
+    <!-- Header Section -->
+    <div class="header-section">
+      <ion-card class="header-card">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+            Data Integrity Verification
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Real-time verification of regulatory data integrity through advanced checksum validation and consistency
+            monitoring across all federal agencies.</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Summary Statistics -->
+    <div class="stats-section">
+      <ion-card class="stats-card">
+        <ion-card-content>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6" size-md="3" class="stat-col">
+                <div class="stat-item">
+                  <div class="stat-number"
+                    [style.color]="getIntegrityScore() >= 95 ? 'var(--ion-color-success)' : getIntegrityScore() >= 80 ? 'var(--ion-color-warning)' : 'var(--ion-color-danger)'">
+                    {{ getIntegrityScore() }}%
+                  </div>
+                  <div class="stat-label">Integrity Score</div>
+                  <ion-icon name="shield-checkmark-outline" class="stat-icon"></ion-icon>
                 </div>
-              </div>
-            </ion-col>
-            <ion-col size="12" size-md="8">
-              <ion-grid class="stats-grid">
-                <ion-row>
-                  <ion-col size="6" size-sm="3">
-                    <div class="stat-item">
-                      <span class="stat-value">{{ validationSummary.total }}</span>
-                      <span class="stat-label">Total</span>
-                    </div>
-                  </ion-col>
-                  <ion-col size="6" size-sm="3">
-                    <div class="stat-item verified">
-                      <span class="stat-value">{{ validationSummary.verified }}</span>
-                      <span class="stat-label">Verified</span>
-                    </div>
-                  </ion-col>
-                  <ion-col size="6" size-sm="3">
-                    <div class="stat-item invalid">
-                      <span class="stat-value">{{ validationSummary.invalid }}</span>
-                      <span class="stat-label">Invalid</span>
-                    </div>
-                  </ion-col>
-                  <ion-col size="6" size-sm="3">
-                    <div class="stat-item errors">
-                      <span class="stat-value">{{ validationSummary.errors }}</span>
-                      <span class="stat-label">Errors</span>
-                    </div>
-                  </ion-col>
-                </ion-row>
-              </ion-grid>
-            </ion-col>
-          </ion-row>
-        </ion-grid>
+              </ion-col>
+              <ion-col size="6" size-md="3" class="stat-col">
+                <div class="stat-item">
+                  <div class="stat-number"
+                    [style.color]="validationSummary.verified > 0 ? 'var(--ion-color-success)' : 'var(--ion-color-medium)'">
+                    {{ validationSummary.verified }}
+                  </div>
+                  <div class="stat-label">Verified</div>
+                  <ion-icon name="checkmark-circle-outline" class="stat-icon"></ion-icon>
+                </div>
+              </ion-col>
+              <ion-col size="6" size-md="3" class="stat-col">
+                <div class="stat-item">
+                  <div class="stat-number"
+                    [style.color]="validationSummary.invalid > 0 ? 'var(--ion-color-danger)' : 'var(--ion-color-success)'">
+                    {{ validationSummary.invalid }}
+                  </div>
+                  <div class="stat-label">Invalid</div>
+                  <ion-icon name="close-circle-outline" class="stat-icon"></ion-icon>
+                </div>
+              </ion-col>
+              <ion-col size="6" size-md="3" class="stat-col">
+                <div class="stat-item">
+                  <div class="stat-number"
+                    [style.color]="validationSummary.errors > 0 ? 'var(--ion-color-danger)' : 'var(--ion-color-success)'">
+                    {{ validationSummary.errors }}
+                  </div>
+                  <div class="stat-label">Errors</div>
+                  <div class="stat-sublabel">of {{ validationSummary.total }} total</div>
+                  <ion-icon name="warning-outline" class="stat-icon"></ion-icon>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+    </div>
 
-        <!-- Last Validation Info -->
-        @if (lastValidation) {
-        <div class="last-validation">
-          <ion-icon name="time-outline"></ion-icon>
-          <span>Last validation: {{ formatRelativeTime(lastValidation) }}</span>
-        </div>
-        }
-      </ion-card-content>
-    </ion-card>
-
-    <!-- Validation Progress -->
-    @if (isValidating) {
-    <ion-card class="progress-card">
-      <ion-card-content>
-        <div class="validation-progress">
-          <h3>Validating Checksums...</h3>
-          <ion-progress-bar [value]="validationProgress / 100"></ion-progress-bar>
-          <p>{{ validationProgress }}% complete</p>
-        </div>
+    <!-- No Data State -->
+    @if (checksumData.length === 0 && !isLoading) {
+    <ion-card class="no-data-card">
+      <ion-card-content class="no-data-content">
+        <ion-icon name="shield-checkmark-outline" class="no-data-icon"></ion-icon>
+        <h3>No Verification Data</h3>
+        <p>Data integrity verification is not available. Data may still be synchronizing.</p>
+        <ion-button fill="solid" (click)="refreshData()">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Refresh Data
+        </ion-button>
       </ion-card-content>
     </ion-card>
     }
 
-    <!-- Control Actions -->
-    <ion-card class="actions-card">
-      <ion-card-content>
-        <div class="action-buttons">
-          <ion-button expand="block" fill="solid" (click)="validateAllChecksums()" [disabled]="isValidating">
+    <!-- Integrity Analysis -->
+    @if (checksumData.length > 0) {
+    <div class="integrity-section">
+      <div class="section-header">
+        <h2>Agency Integrity Analysis</h2>
+        <div class="header-buttons">
+          <ion-button fill="outline" size="small" (click)="exportData()">
+            <ion-icon name="download-outline" slot="start"></ion-icon>
+            Export Data
+          </ion-button>
+          <ion-button fill="outline" size="small" (click)="validateAllChecksums()" [disabled]="isValidating">
             <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
-            {{ isValidating ? 'Validating...' : 'Validate All Checksums' }}
-          </ion-button>
-
-          <ion-button expand="block" fill="outline" (click)="exportValidationReport()">
-            <ion-icon name="document-text-outline" slot="start"></ion-icon>
-            Export Validation Report
-          </ion-button>
-
-          <ion-button expand="block" fill="outline" (click)="refreshData()">
-            <ion-icon name="refresh-outline" slot="start"></ion-icon>
-            Refresh Data
+            {{ isValidating ? 'Validating...' : 'Validate All' }}
           </ion-button>
         </div>
-      </ion-card-content>
-    </ion-card>
+      </div>
 
-    <!-- Checksum Data -->
-    <ion-card class="data-card">
-      <ion-card-header>
-        <ion-card-title>
-          Agency Checksum Verification
-        </ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
-        <div class="checksum-list">
-          @for (item of checksumData; track item.agency) {
-          <ion-item class="checksum-item">
-            <ion-icon [name]="getValidationIcon(item.validationStatus)"
-              [color]="getValidationColor(item.validationStatus)" slot="start">
-            </ion-icon>
-
-            <ion-label>
-              <h2>{{ item.agency }}</h2>
-              <div class="checksum-details">
-                <p class="checksum-hash">{{ item.checksum }}</p>
-                <div class="validation-info">
-                  <ion-badge [class]="getValidationBadgeClass(item.validationStatus)">
-                    {{ item.validationStatus | titlecase }}
-                  </ion-badge>
-                  <span class="validation-message">{{ item.validationMessage }}</span>
+      <div class="integrity-list">
+        @for (item of checksumData; track item.agency; let i = $index) {
+        <ion-card class="integrity-card">
+          <ion-card-content>
+            <div class="integrity-header">
+              <div class="agency-info">
+                <div class="rank-badge">{{ i + 1 }}</div>
+                <div class="agency-details">
+                  <h3 class="agency-name">{{ item.agency }}</h3>
+                  <p class="checksum-hash">{{ item.checksum }}</p>
                 </div>
-                <p class="last-updated">
-                  Updated: {{ formatRelativeTime(item.lastUpdated) }}
-                </p>
               </div>
-            </ion-label>
-
-            <div slot="end" class="validation-indicator">
-              <div class="status-light" [class]="item.validationStatus"></div>
+              <div class="overall-status">
+                <ion-icon [name]="getValidationIcon(item.validationStatus)"
+                  [color]="getValidationColor(item.validationStatus)">
+                </ion-icon>
+              </div>
             </div>
-          </ion-item>
-          }
-        </div>
-      </ion-card-content>
-    </ion-card>
 
-    <!-- Security Recommendations -->
-    @if (validationSummary.invalid > 0 || validationSummary.errors > 0) {
-    <ion-card class="recommendations-card">
-      <ion-card-header>
-        <ion-card-title>
-          <ion-icon name="warning-outline"></ion-icon>
-          Security Recommendations
-        </ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
-        <div class="recommendations">
-          @if (validationSummary.invalid > 0) {
-          <div class="recommendation">
-            <ion-icon name="alert-circle-outline" color="warning"></ion-icon>
-            <div>
-              <h4>Invalid Checksums Detected</h4>
-              <p>{{ validationSummary.invalid }} agencies have invalid checksums. This may indicate data corruption or
-                tampering.</p>
-              <ul>
-                <li>Review the affected agencies immediately</li>
-                <li>Re-download and verify the source data</li>
-                <li>Regenerate checksums after data validation</li>
-              </ul>
-            </div>
-          </div>
-          }
+            <div class="integrity-grid">
+              <div class="integrity-item">
+                <div class="integrity-header">
+                  <span class="integrity-label">Validation Status</span>
+                  <span class="integrity-value">
+                    <ion-badge [class]="getValidationBadgeClass(item.validationStatus)">
+                      {{ item.validationStatus | titlecase }}
+                    </ion-badge>
+                  </span>
+                </div>
+              </div>
 
-          @if (validationSummary.errors > 0) {
-          <div class="recommendation">
-            <ion-icon name="close-circle-outline" color="danger"></ion-icon>
-            <div>
-              <h4>Checksum Errors Found</h4>
-              <p>{{ validationSummary.errors }} agencies have checksum errors or missing data.</p>
-              <ul>
-                <li>Check data synchronization processes</li>
-                <li>Verify Firebase Functions are running properly</li>
-                <li>Ensure complete data downloads from eCFR</li>
-              </ul>
-            </div>
-          </div>
-          }
+              <div class="integrity-item">
+                <div class="integrity-header">
+                  <span class="integrity-label">Last Updated</span>
+                  <span class="integrity-value">{{ formatRelativeTime(item.lastUpdated) }}</span>
+                </div>
+              </div>
 
-          @if (getIntegrityScore() < 80) { <div class="recommendation">
-            <ion-icon name="warning-outline" color="warning"></ion-icon>
-            <div>
-              <h4>Low Integrity Score</h4>
-              <p>Overall integrity score is below 80%. Consider implementing additional verification measures.</p>
-              <ul>
-                <li>Increase validation frequency</li>
-                <li>Implement automated alerts for failures</li>
-                <li>Add redundant checksum verification</li>
-              </ul>
+              <div class="integrity-item">
+                <div class="integrity-header">
+                  <span class="integrity-label">Data Age</span>
+                  <span class="integrity-value">
+                    {{ formatRelativeTime(item.lastUpdated) }}
+                  </span>
+                </div>
+              </div>
             </div>
-        </div>
+
+            @if (item.validationMessage) {
+            <div class="validation-section">
+              <div class="validation-message" [class]="getValidationBadgeClass(item.validationStatus)">
+                <ion-icon [name]="getValidationIcon(item.validationStatus)"></ion-icon>
+                <span>{{ item.validationMessage }}</span>
+              </div>
+            </div>
+            }
+          </ion-card-content>
+        </ion-card>
         }
-  </div>
-  </ion-card-content>
-  </ion-card>
-  }
+      </div>
 
-  <!-- System Health -->
-  <ion-card class="health-card">
-    <ion-card-header>
-      <ion-card-title>
-        System Health Indicators
-      </ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <ion-grid>
-        <ion-row>
-          <ion-col size="6" size-md="3">
-            <div class="health-indicator">
-              <ion-icon
-                [name]="getIntegrityScore() >= 95 ? 'checkmark-circle-outline' : getIntegrityScore() >= 80 ? 'warning-outline' : 'close-circle-outline'"
-                [color]="getIntegrityScore() >= 95 ? 'success' : getIntegrityScore() >= 80 ? 'warning' : 'danger'">
-              </ion-icon>
-              <span>Data Integrity</span>
-            </div>
-          </ion-col>
-          <ion-col size="6" size-md="3">
-            <div class="health-indicator">
-              <ion-icon [name]="validationSummary.errors === 0 ? 'checkmark-circle-outline' : 'close-circle-outline'"
-                [color]="validationSummary.errors === 0 ? 'success' : 'danger'">
-              </ion-icon>
-              <span>Sync Status</span>
-            </div>
-          </ion-col>
-          <ion-col size="6" size-md="3">
-            <div class="health-indicator">
-              <ion-icon name="checkmark-circle-outline" color="success">
-              </ion-icon>
-              <span>API Connectivity</span>
-            </div>
-          </ion-col>
-          <ion-col size="6" size-md="3">
-            <div class="health-indicator">
-              <ion-icon [name]="isValidationCurrent() ? 'checkmark-circle-outline' : 'warning-outline'"
-                [color]="isValidationCurrent() ? 'success' : 'warning'">
-              </ion-icon>
-              <span>Validation Currency</span>
-            </div>
-          </ion-col>
-        </ion-row>
-      </ion-grid>
-    </ion-card-content>
-  </ion-card>
-
+    </div>
+    }
   </div>
   }
-
-  <!-- Error Modal -->
-  <ion-modal [isOpen]="showErrorModal" (didDismiss)="closeErrorModal()">
-    <ng-template>
-      <ion-header>
-        <ion-toolbar>
-          <ion-title>Error Loading Data</ion-title>
-          <ion-buttons slot="end">
-            <ion-button fill="clear" (click)="closeErrorModal()">
-              <ion-icon name="close-outline" slot="icon-only"></ion-icon>
-            </ion-button>
-          </ion-buttons>
-        </ion-toolbar>
-      </ion-header>
-
-      <ion-content class="modal-content">
-        <div class="modal-body">
-          <div class="modal-icon-container">
-            <ion-icon name="warning-outline" color="warning" class="modal-icon"></ion-icon>
-          </div>
-
-          <h2>Unable to Load Data</h2>
-          <p>{{ error }}</p>
-
-          <div class="modal-buttons">
-            <ion-button expand="block" fill="solid" (click)="retryFromModal()">
-              <ion-icon name="refresh-outline" slot="start"></ion-icon>
-              Try Again
-            </ion-button>
-
-            <ion-button expand="block" fill="outline" (click)="closeErrorModal()">
-              Cancel
-            </ion-button>
-          </div>
-        </div>
-      </ion-content>
-    </ng-template>
-  </ion-modal>
-
-  <!-- No Data Modal -->
-  <ion-modal [isOpen]="showNoDataModal" (didDismiss)="closeNoDataModal()">
-    <ng-template>
-      <ion-header>
-        <ion-toolbar>
-          <ion-title>No Data Available</ion-title>
-          <ion-buttons slot="end">
-            <ion-button fill="clear" (click)="closeNoDataModal()">
-              <ion-icon name="close-outline" slot="icon-only"></ion-icon>
-            </ion-button>
-          </ion-buttons>
-        </ion-toolbar>
-      </ion-header>
-
-      <ion-content class="modal-content">
-        <div class="modal-body">
-          <div class="modal-icon-container">
-            <ion-icon name="shield-checkmark-outline" color="medium" class="modal-icon"></ion-icon>
-          </div>
-
-          <h2>No Checksum Data Found</h2>
-          <p>No agency data is currently available for checksum verification. This could mean the data hasn't been
-            synchronized yet.</p>
-
-          <div class="modal-buttons">
-            <ion-button expand="block" fill="solid" (click)="retryFromModal()">
-              <ion-icon name="cloud-download-outline" slot="start"></ion-icon>
-              Load Data
-            </ion-button>
-
-            <ion-button expand="block" fill="outline" (click)="closeNoDataModal()">
-              Cancel
-            </ion-button>
-          </div>
-        </div>
-      </ion-content>
-    </ng-template>
-  </ion-modal>
-
-  <!-- Help Modal -->
-  <ion-modal [isOpen]="showHelpModal" (didDismiss)="closeHelpModal()">
-    <ng-template>
-      <ion-header>
-        <ion-toolbar>
-          <ion-title>Data Integrity Help</ion-title>
-          <ion-buttons slot="end">
-            <ion-button fill="clear" color="light" (click)="closeHelpModal()">
-              <ion-icon name="close-outline" color="light" slot="icon-only"></ion-icon>
-            </ion-button>
-          </ion-buttons>
-        </ion-toolbar>
-      </ion-header>
-      <ion-content class="help-modal-content">
-        <div class="help-content">
-          <h3>What is Data Integrity Verification?</h3>
-          <p>This page verifies the integrity and consistency of regulatory data through checksum validation and
-            monitoring.</p>
-
-          <h4>Key Features:</h4>
-          <ul>
-            <li><strong>Checksum Verification:</strong> Validates data hasn't been corrupted</li>
-            <li><strong>Integrity Score:</strong> Overall health percentage of your data</li>
-            <li><strong>Validation Reports:</strong> Detailed analysis of data consistency</li>
-            <li><strong>Agency Monitoring:</strong> Individual agency data verification</li>
-          </ul>
-
-          <h4>Understanding the Results:</h4>
-          <ul>
-            <li><strong>Valid:</strong> Data passes all integrity checks</li>
-            <li><strong>Invalid:</strong> Data may be corrupted or outdated</li>
-            <li><strong>Stale:</strong> Data is older than expected</li>
-          </ul>
-        </div>
-      </ion-content>
-    </ng-template>
-  </ion-modal>
-
 </ion-content>
+
+<!-- Help Modal -->
+<ion-modal [isOpen]="showHelpModal" (didDismiss)="closeHelpModal()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Data Integrity Help</ion-title>
+        <ion-buttons slot="end">
+          <ion-button fill="clear" color="light" (click)="closeHelpModal()">
+            <ion-icon name="close-outline" color="light" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="help-modal-content">
+      <div class="help-section">
+        <h2>
+          <ion-icon name="information-circle-outline" color="light" class="help-icon"></ion-icon>
+          What is Data Integrity Verification?
+        </h2>
+        <p>Advanced verification system that ensures regulatory data hasn't been corrupted, tampered with, or
+          compromised through comprehensive checksum validation and monitoring.</p>
+      </div>
+
+      <div class="help-section">
+        <h3>
+          <ion-icon name="shield-checkmark-outline" color="light" class="help-icon"></ion-icon>
+          Key Verification Features
+        </h3>
+        <ion-list lines="none" class="help-list">
+          <ion-item>
+            <ion-icon name="checkmark-circle-outline" color="light" slot="start"></ion-icon>
+            <ion-label>
+              <h4>Checksum Validation</h4>
+              <p>Cryptographic verification ensures data integrity and detects any unauthorized modifications or
+                corruption.</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="analytics-outline" color="light" slot="start"></ion-icon>
+            <ion-label>
+              <h4>Integrity Score (0-100%)</h4>
+              <p>Overall system health indicator based on successful validations across all agencies and data sources.
+              </p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="document-text-outline" color="light" slot="start"></ion-icon>
+            <ion-label>
+              <h4>Validation Reports</h4>
+              <p>Detailed analysis and exportable reports of data consistency, validation status, and security
+                recommendations.</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </div>
+
+      <div class="help-section">
+        <h3>
+          <ion-icon name="shield-outline" color="light" class="help-icon"></ion-icon>
+          Understanding Validation Status
+        </h3>
+        <ul>
+          <li><strong style="color: var(--ion-color-success);">Valid:</strong> Data passes all integrity checks and is
+            current</li>
+          <li><strong style="color: var(--ion-color-danger);">Invalid:</strong> Data may be corrupted, tampered with, or
+            requires re-verification</li>
+          <li><strong style="color: var(--ion-color-warning);">Stale:</strong> Data is older than expected and may need
+            refreshing</li>
+          <li><strong style="color: var(--ion-color-medium);">Pending:</strong> Validation is in progress or queued</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <h3>
+          <ion-icon name="warning-outline" color="light" class="help-icon"></ion-icon>
+          Security Recommendations
+        </h3>
+        <ul>
+          <li><strong>95%+ Integrity Score:</strong> Excellent - maintain current validation schedules</li>
+          <li><strong>80-94% Integrity Score:</strong> Good - monitor for patterns in validation failures</li>
+          <li><strong>Below 80% Integrity Score:</strong> Action required - increase validation frequency and
+            investigate failures</li>
+        </ul>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

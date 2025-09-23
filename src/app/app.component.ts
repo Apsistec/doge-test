@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { DataSyncService } from './services/data-sync.service';
 import { addIcons } from 'ionicons';
@@ -57,7 +57,12 @@ import {
   imports: [IonApp, IonRouterOutlet],
 })
 export class AppComponent implements OnInit {
-  constructor(private dataSyncService: DataSyncService) {
+  private dataSyncService = inject(DataSyncService);
+
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
+  constructor() {
     // Initialize all icons globally for the entire app
     addIcons({
       // Analysis and Statistics

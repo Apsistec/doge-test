@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import {
@@ -74,6 +74,12 @@ import {
   ],
 })
 export class DashboardComponent implements OnInit, OnDestroy {
+  private ecfrApi = inject(EcfrApiService);
+  private chartService = inject(ChartDataService);
+  private utils = inject(UtilityService);
+  private router = inject(Router);
+  private dataSyncService = inject(DataSyncService);
+
   private destroy$ = new Subject<void>();
 
   // Data properties
@@ -100,13 +106,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
     recentChangeCount: 0,
   };
 
-  constructor(
-    private ecfrApi: EcfrApiService,
-    private chartService: ChartDataService,
-    private utils: UtilityService,
-    private router: Router,
-    private dataSyncService: DataSyncService
-  ) {}
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
+  constructor() {}
 
   ngOnInit() {
     // Subscribe to sync service data first
@@ -187,7 +190,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
           this.isLoading = false;
         },
         error: (error) => {
-          console.error('Dashboard data loading error:', error);
           this.error = 'Failed to load dashboard data';
           this.isLoading = false;
         },
@@ -292,11 +294,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
   // Trigger backend sync (calls cloud function to fetch fresh eCFR data)
   triggerSync() {
     this.dataSyncService.triggerBackendSync().subscribe({
-      next: () => {
-        console.log('Backend sync completed successfully');
-      },
+      next: () => {},
       error: (error) => {
-        console.error('Backend sync failed:', error);
         this.error = 'Failed to sync data from eCFR';
         this.showAlert = true;
       },

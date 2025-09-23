@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -86,6 +86,10 @@ import { HistoricalChange, AgencyMetrics } from '../../models/ecfr.models';
   ],
 })
 export class HistoricalChangesComponent implements OnInit, OnDestroy {
+  private ecfrApi = inject(EcfrApiService);
+  private utils = inject(UtilityService);
+  private dataSyncService = inject(DataSyncService);
+
   private destroy$ = new Subject<void>();
 
   // Data properties
@@ -104,11 +108,10 @@ export class HistoricalChangesComponent implements OnInit, OnDestroy {
   topChangedAgency = { name: '', count: 0 };
   avgChangesPerMonth = 0;
 
-  constructor(
-    private ecfrApi: EcfrApiService,
-    private utils: UtilityService,
-    private dataSyncService: DataSyncService
-  ) {}
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
+  constructor() {}
 
   ngOnInit() {
     this.setupDataSubscription();

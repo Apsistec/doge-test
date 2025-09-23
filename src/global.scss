@@ -32,74 +32,8 @@
  * https://ionicframework.com/docs/theming/dark-mode
  */
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-// @import '@ionic/angular/css/palettes/dark.system.css';
 
-/**
- * Corporate Theme Variables
- * -----------------------------------------------------
- * Custom corporate styling for Federal Regulations Analysis
- */
 
-:root {
-    /* Corporate Color Palette */
-    --ion-color-primary: #1a365d;
-    --ion-color-primary-rgb: 26, 54, 93;
-    --ion-color-primary-contrast: #ffffff;
-    --ion-color-primary-contrast-rgb: 255, 255, 255;
-    --ion-color-primary-shade: #173052;
-    --ion-color-primary-tint: #31476d;
-
-    --ion-color-secondary: #2b6cb0;
-    --ion-color-secondary-rgb: 43, 108, 176;
-    --ion-color-secondary-contrast: #ffffff;
-    --ion-color-secondary-contrast-rgb: 255, 255, 255;
-    --ion-color-secondary-shade: #265f9b;
-    --ion-color-secondary-tint: #4079b8;
-
-    --ion-color-tertiary: #3182ce;
-    --ion-color-tertiary-rgb: 49, 130, 206;
-    --ion-color-tertiary-contrast: #ffffff;
-    --ion-color-tertiary-contrast-rgb: 255, 255, 255;
-    --ion-color-tertiary-shade: #2b72b5;
-    --ion-color-tertiary-tint: #458fd3;
-
-    --ion-color-success: #38a169;
-    --ion-color-success-rgb: 56, 161, 105;
-    --ion-color-success-contrast: #ffffff;
-    --ion-color-success-contrast-rgb: 255, 255, 255;
-    --ion-color-success-shade: #318e5c;
-    --ion-color-success-tint: #4cab78;
-
-    --ion-color-warning: #d69e2e;
-    --ion-color-warning-rgb: 214, 158, 46;
-    --ion-color-warning-contrast: #ffffff;
-    --ion-color-warning-contrast-rgb: 255, 255, 255;
-    --ion-color-warning-shade: #bc8b28;
-    --ion-color-warning-tint: #daa843;
-
-    --ion-color-danger: #e53e3e;
-    --ion-color-danger-rgb: 229, 62, 62;
-    --ion-color-danger-contrast: #ffffff;
-    --ion-color-danger-contrast-rgb: 255, 255, 255;
-    --ion-color-danger-shade: #ca3737;
-    --ion-color-danger-tint: #e85151;
-
-    /* Corporate Background Colors */
-    // --ion-background-color: #f7fafc;
-    // --ion-background-color-rgb: 247, 250, 252;
-
-    --ion-text-color: #1a202c;
-    --ion-text-color-rgb: 26, 32, 44;
-
-    /* Toolbar Styling */
-    --ion-toolbar-background: var(--ion-color-primary);
-    --ion-toolbar-color: var(--ion-color-primary-contrast);
-
-    /* Card Styling */
-    --ion-card-background: #ffffff;
-}
 
 /**
  * Global Typography
@@ -175,13 +109,13 @@ h6 {
     color: white !important;
 }
 
-/* Score Color Classes */
+/* Score Color Classes - Using government colors from variables.scss */
 .score-critical {
-    color: var(--ion-color-danger) !important;
+    color: var(--corporate-danger) !important;
 }
 
 .score-high {
-    color: var(--ion-color-warning) !important;
+    color: var(--corporate-warning) !important;
 }
 
 .score-medium {
@@ -189,11 +123,11 @@ h6 {
 }
 
 .score-low {
-    color: var(--ion-color-success) !important;
+    color: var(--corporate-accent) !important;
 }
 
 .score-excellent {
-    color: var(--ion-color-success) !important;
+    color: var(--corporate-accent) !important;
 }
 
 .score-good {
@@ -201,11 +135,11 @@ h6 {
 }
 
 .score-fair {
-    color: var(--ion-color-warning) !important;
+    color: var(--corporate-warning) !important;
 }
 
 .score-poor {
-    color: var(--ion-color-danger) !important;
+    color: var(--corporate-danger) !important;
 }
 
 /**
@@ -252,4 +186,184 @@ h6 {
     font-size: 1rem;
     text-align: center;
     margin-top: 1rem;
+}
+
+/**
+ * Help Modal Styles - Global (used across all components)
+ * -----------------------------------------------------
+ */
+
+.help-modal-content {
+    --background: var(--corporate-gray-50);
+    --padding-start: 20px;
+    --padding-end: 20px;
+    --padding-top: 20px;
+    --padding-bottom: 20px;
+}
+
+.help-content {
+    padding: 16px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.help-section {
+    --background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.1);
+    border: 1px solid var(--corporate-gray-200);
+    margin-bottom: 16px;
+
+    ion-card-header {
+        border-bottom: 1px solid var(--corporate-gray-200);
+
+        ion-card-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+            color: var(--corporate-dark);
+        }
+    }
+
+    ion-card-content {
+        padding: 16px;
+
+        p {
+            line-height: 1.6;
+            color: var(--corporate-gray-700);
+            margin-bottom: 16px;
+        }
+    }
+
+    h2 {
+        color: var(--ion-color-);
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    h3 {
+        color: var(--ion-color-);
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    ul {
+        color: var(--corporate-gray-600);
+        line-height: 1.6;
+        padding-left: 20px;
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: var(--corporate-gray-800);
+            font-weight: 600;
+        }
+    }
+}
+
+.help-icon {
+    color: var(--ion-color-);
+    font-size: 1.2rem;
+}
+
+.help-list {
+    ion-item {
+        --padding-start: 0;
+        --inner-padding-end: 0;
+        --background: transparent;
+        --border-style: none;
+
+        ion-icon {
+            color: var(--ion-color-);
+            margin-right: 8px;
+        }
+
+        ion-label {
+
+            h3,
+            h4 {
+                color: var(--corporate-dark);
+                font-weight: 600;
+                margin-bottom: 4px;
+            }
+
+            p {
+                color: var(--corporate-gray-600);
+                font-size: 0.875rem;
+                line-height: 1.4;
+                margin: 0;
+            }
+        }
+    }
+}
+
+.help-steps {
+    .help-step {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 20px;
+        align-items: flex-start;
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--ion-color-);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            h4 {
+                margin: 0 0 8px;
+                color: var(--corporate-dark);
+                font-size: 1rem;
+                font-weight: 600;
+            }
+
+            p {
+                margin: 0;
+                color: var(--corporate-gray-600);
+                line-height: 1.5;
+                font-size: 0.875rem;
+            }
+        }
+    }
+}
+
+.metric-explanation {
+    .metric-item {
+        padding: 12px;
+        background: var(--corporate-gray-50);
+        border-radius: 8px;
+        margin-bottom: 8px;
+        border-left: 4px solid var(--corporate-accent);
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--corporate-gray-700);
+
+        strong {
+            color: var(--corporate-dark);
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
 }

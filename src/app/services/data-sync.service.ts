@@ -1,4 +1,4 @@
-import { Injectable, OnDestroy } from '@angular/core';
+import { Injectable, OnDestroy, inject } from '@angular/core';
 import { BehaviorSubject, interval, Subscription, switchMap, tap } from 'rxjs';
 import { EcfrApiService } from './ecfr-api.service';
 import { AgencyMetrics } from '../models/ecfr.models';
@@ -7,6 +7,8 @@ import { AgencyMetrics } from '../models/ecfr.models';
   providedIn: 'root',
 })
 export class DataSyncService implements OnDestroy {
+  private ecfrApiService = inject(EcfrApiService);
+
   private syncIntervalSubscription?: Subscription;
   private lastSyncSubject = new BehaviorSubject<Date | null>(null);
   private syncInProgressSubject = new BehaviorSubject<boolean>(false);
@@ -19,7 +21,10 @@ export class DataSyncService implements OnDestroy {
   // 15 minutes in milliseconds
   private readonly SYNC_INTERVAL = 15 * 60 * 1000;
 
-  constructor(private ecfrApiService: EcfrApiService) {}
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
+  constructor() {}
 
   // Initialize auto-sync on app start
   initializeAutoSync(): void {
@@ -56,13 +61,11 @@ export class DataSyncService implements OnDestroy {
     return this.ecfrApiService.getAgencies().pipe(
       tap({
         next: (agencies) => {
-          console.log('Agencies loaded:', agencies.length);
           this.agenciesSubject.next(agencies);
           this.lastSyncSubject.next(new Date());
           this.syncInProgressSubject.next(false);
         },
         error: (error) => {
-          console.error('Sync error:', error);
           this.syncInProgressSubject.next(false);
         },
       })

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, map, catchError, of } from 'rxjs';
 import { environment } from '../../environments/environment';
@@ -18,6 +18,8 @@ import {
   providedIn: 'root',
 })
 export class EcfrApiService {
+  private http = inject(HttpClient);
+
   private readonly baseUrl = `${environment.functionsUrl}/api`;
   private loadingSubject = new BehaviorSubject<boolean>(false);
   private errorSubject = new BehaviorSubject<string | null>(null);
@@ -25,7 +27,10 @@ export class EcfrApiService {
   public loading$ = this.loadingSubject.asObservable();
   public error$ = this.errorSubject.asObservable();
 
-  constructor(private http: HttpClient) {}
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
+  constructor() {}
 
   private setLoading(loading: boolean): void {
     this.loadingSubject.next(loading);
@@ -37,7 +42,6 @@ export class EcfrApiService {
 
   private handleError<T>(operation = 'operation', result?: T) {
     return (error: any): Observable<T> => {
-      console.error(`${operation} failed:`, error);
       this.setError(error.message || 'An error occurred');
       this.setLoading(false);
       return of(result as T);

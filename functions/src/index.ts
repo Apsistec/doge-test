@@ -1,8 +1,8 @@
-import { onSchedule } from 'firebase-functions/v2/scheduler';
-import { onRequest } from 'firebase-functions/v2/https';
-import * as admin from 'firebase-admin';
-import axios from 'axios';
-import * as crypto from 'crypto-js';
+import {onSchedule} from "firebase-functions/v2/scheduler";
+import {onRequest} from "firebase-functions/v2/https";
+import * as admin from "firebase-admin";
+import axios from "axios";
+import * as crypto from "crypto-js";
 
 admin.initializeApp();
 
@@ -34,10 +34,10 @@ interface HistoricalChange {
   agency: string;
   title: string;
   date: admin.firestore.Timestamp;
-  changeType: 'added' | 'modified' | 'removed';
+  changeType: "added" | "modified" | "removed";
   wordCountChange: number;
   sectionCountChange: number;
-  impact: 'low' | 'medium' | 'high';
+  impact: "low" | "medium" | "high";
 }
 
 /**
@@ -45,15 +45,15 @@ interface HistoricalChange {
  */
 async function fetchECFRTitles(): Promise<ECFRTitle[]> {
   try {
-    console.log('Fetching eCFR data from API...');
+    console.log("Fetching eCFR data from API...");
 
     // For testing purposes, let's use mock data first
-    console.log('Using mock data for testing sync functionality');
+    console.log("Using mock data for testing sync functionality");
     return generateMockData();
 
     // Use the official eCFR API to get title information
     const response = await axios.get(
-      'https://www.ecfr.gov/api/versioner/v1/titles.json'
+      "https://www.ecfr.gov/api/versioner/v1/titles.json"
     );
     const titles = response.data.titles || [];
     const ecfrTitles: ECFRTitle[] = [];
@@ -74,10 +74,10 @@ async function fetchECFRTitles(): Promise<ECFRTitle[]> {
               for (const section of part.children.slice(0, 10)) {
                 try {
                   const sectionUrl =
-                    'https://www.ecfr.gov/api/versioner/v1/full/' +
+                    "https://www.ecfr.gov/api/versioner/v1/full/" +
                     `${title.number}/${part.identifier}/${section.identifier}.json`;
                   const sectionResponse = await axios.get(sectionUrl);
-                  const sectionText = sectionResponse.data.content || '';
+                  const sectionText = sectionResponse.data.content || "";
                   totalWords += sectionText.split(/\s+/).length;
                   sectionCount++;
                 } catch (sectionError) {
@@ -98,14 +98,14 @@ async function fetchECFRTitles(): Promise<ECFRTitle[]> {
             0
           ) || sectionCount;
         const extrapolatedWords =
-          estimatedTotalSections > 0
-            ? Math.round((totalWords / sectionCount) * estimatedTotalSections)
-            : totalWords;
+          estimatedTotalSections > 0 ?
+            Math.round((totalWords / sectionCount) * estimatedTotalSections) :
+            totalWords;
 
         const ecfrTitle: ECFRTitle = {
           id: title.number.toString(),
           name: title.name || `Title ${title.number}`,
-          agency: getAgencyFromTitle(title.name || ''),
+          agency: getAgencyFromTitle(title.name || ""),
           wordCount: extrapolatedWords,
           sectionCount: estimatedTotalSections,
           lastModified: titleData.last_updated || new Date().toISOString(),
@@ -124,8 +124,8 @@ async function fetchECFRTitles(): Promise<ECFRTitle[]> {
 
     return ecfrTitles;
   } catch (error) {
-    console.error('Error fetching eCFR data:', error);
-    console.log('Falling back to mock data generation');
+    console.error("Error fetching eCFR data:", error);
+    console.log("Falling back to mock data generation");
     const mockData = generateMockData();
     console.log(`Generated ${mockData.length} mock titles`);
     return mockData;
@@ -137,22 +137,22 @@ async function fetchECFRTitles(): Promise<ECFRTitle[]> {
  */
 function getAgencyFromTitle(titleName: string): string {
   const agencyMappings: { [key: string]: string } = {
-    'Environmental Protection': 'EPA',
-    Labor: 'DOL',
-    Health: 'HHS',
-    Transportation: 'DOT',
-    Commerce: 'DOC',
-    Treasury: 'Treasury',
-    Agriculture: 'USDA',
-    Defense: 'DOD',
-    Education: 'ED',
-    Energy: 'DOE',
-    'Homeland Security': 'DHS',
-    Housing: 'HUD',
-    Interior: 'DOI',
-    Justice: 'DOJ',
-    State: 'State',
-    Veterans: 'VA',
+    "Environmental Protection": "EPA",
+    "Labor": "DOL",
+    "Health": "HHS",
+    "Transportation": "DOT",
+    "Commerce": "DOC",
+    "Treasury": "Treasury",
+    "Agriculture": "USDA",
+    "Defense": "DOD",
+    "Education": "ED",
+    "Energy": "DOE",
+    "Homeland Security": "DHS",
+    "Housing": "HUD",
+    "Interior": "DOI",
+    "Justice": "DOJ",
+    "State": "State",
+    "Veterans": "VA",
   };
 
   for (const [key, agency] of Object.entries(agencyMappings)) {
@@ -160,7 +160,7 @@ function getAgencyFromTitle(titleName: string): string {
       return agency;
     }
   }
-  return 'Other';
+  return "Other";
 }
 
 /**
@@ -168,14 +168,14 @@ function getAgencyFromTitle(titleName: string): string {
  */
 function generateMockData(): ECFRTitle[] {
   const agencies = [
-    'EPA',
-    'DOL',
-    'HHS',
-    'DOT',
-    'DOC',
-    'Treasury',
-    'USDA',
-    'DOD',
+    "EPA",
+    "DOL",
+    "HHS",
+    "DOT",
+    "DOC",
+    "Treasury",
+    "USDA",
+    "DOD",
   ];
   return agencies.map((agency, index) => ({
     id: (index + 1).toString(),
@@ -234,9 +234,9 @@ function calculateAgencyMetrics(titles: ECFRTitle[]): AgencyMetrics[] {
 }
 
 // Daily eCFR data sync
-export const syncEcfrData = onSchedule('0 2 * * *', async () => {
+export const syncEcfrData = onSchedule("0 2 * * *", async () => {
   try {
-    console.log('Starting daily eCFR sync...');
+    console.log("Starting daily eCFR sync...");
     const db = admin.firestore();
     const ecfrTitles = await fetchECFRTitles();
     console.log(`Fetched ${ecfrTitles.length} eCFR titles`);
@@ -244,12 +244,12 @@ export const syncEcfrData = onSchedule('0 2 * * *', async () => {
     const batch = db.batch();
 
     for (const title of ecfrTitles) {
-      const titleRef = db.collection('ecfr_titles').doc(title.id);
+      const titleRef = db.collection("ecfr_titles").doc(title.id);
       batch.set(titleRef, title);
     }
 
     for (const metrics of agencyMetrics) {
-      const agencyRef = db.collection('agency_metrics').doc(metrics.name);
+      const agencyRef = db.collection("agency_metrics").doc(metrics.name);
 
       try {
         const existingDoc = await agencyRef.get();
@@ -263,51 +263,51 @@ export const syncEcfrData = onSchedule('0 2 * * *', async () => {
             Math.abs(wordCountChange) > 1000 ||
             Math.abs(sectionCountChange) > 10
           ) {
-            const changeRef = db.collection('historical_changes').doc();
+            const changeRef = db.collection("historical_changes").doc();
             const change: HistoricalChange = {
               agency: metrics.name,
-              title: 'Overall Agency Data',
+              title: "Overall Agency Data",
               date: admin.firestore.Timestamp.now(),
               changeType:
-                wordCountChange > 0
-                  ? 'added'
-                  : wordCountChange < 0
-                  ? 'removed'
-                  : 'modified',
+                wordCountChange > 0 ?
+                  "added" :
+                  wordCountChange < 0 ?
+                    "removed" :
+                    "modified",
               wordCountChange,
               sectionCountChange,
               impact:
-                Math.abs(wordCountChange) > 10000
-                  ? 'high'
-                  : Math.abs(wordCountChange) > 5000
-                  ? 'medium'
-                  : 'low',
+                Math.abs(wordCountChange) > 10000 ?
+                  "high" :
+                  Math.abs(wordCountChange) > 5000 ?
+                    "medium" :
+                    "low",
             };
             batch.set(changeRef, change);
           }
         }
       } catch (error) {
-        console.log('Error checking existing data:', error);
+        console.log("Error checking existing data:", error);
       }
 
       batch.set(agencyRef, metrics);
     }
 
     await batch.commit();
-    console.log('eCFR data sync completed successfully');
+    console.log("eCFR data sync completed successfully");
   } catch (error) {
-    console.error('Error in eCFR sync:', error);
+    console.error("Error in eCFR sync:", error);
     throw error;
   }
 });
 
 // API endpoints
 export const api = onRequest(async (req, res) => {
-  res.set('Access-Control-Allow-Origin', '*');
-  res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.set('Access-Control-Allow-Headers', 'Content-Type');
+  res.set("Access-Control-Allow-Origin", "*");
+  res.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.set("Access-Control-Allow-Headers", "Content-Type");
 
-  if (req.method === 'OPTIONS') {
+  if (req.method === "OPTIONS") {
     res.status(200).send();
     return;
   }
@@ -316,28 +316,28 @@ export const api = onRequest(async (req, res) => {
 
   try {
     // Handle manual sync trigger
-    if (req.path === '/sync' && req.method === 'POST') {
-      console.log('Manual sync triggered via API');
+    if (req.path === "/sync" && req.method === "POST") {
+      console.log("Manual sync triggered via API");
 
       // Run the sync function logic
-      console.log('Starting eCFR data fetch...');
+      console.log("Starting eCFR data fetch...");
       const ecfrTitles = await fetchECFRTitles();
       console.log(`Fetched ${ecfrTitles.length} eCFR titles for manual sync`);
 
       if (ecfrTitles.length === 0) {
-        console.log('No titles fetched, this might indicate an API issue');
+        console.log("No titles fetched, this might indicate an API issue");
       }
 
       const agencyMetrics = calculateAgencyMetrics(ecfrTitles);
       const batch = db.batch();
 
       for (const title of ecfrTitles) {
-        const titleRef = db.collection('ecfr_titles').doc(title.id);
+        const titleRef = db.collection("ecfr_titles").doc(title.id);
         batch.set(titleRef, title);
       }
 
       for (const metrics of agencyMetrics) {
-        const agencyRef = db.collection('agency_metrics').doc(metrics.name);
+        const agencyRef = db.collection("agency_metrics").doc(metrics.name);
 
         try {
           const existingDoc = await agencyRef.get();
@@ -351,42 +351,42 @@ export const api = onRequest(async (req, res) => {
               Math.abs(wordCountChange) > 1000 ||
               Math.abs(sectionCountChange) > 10
             ) {
-              const changeRef = db.collection('historical_changes').doc();
+              const changeRef = db.collection("historical_changes").doc();
               const change: HistoricalChange = {
                 agency: metrics.name,
-                title: 'Overall Agency Data',
+                title: "Overall Agency Data",
                 date: admin.firestore.Timestamp.now(),
                 changeType:
-                  wordCountChange > 0
-                    ? 'added'
-                    : wordCountChange < 0
-                    ? 'removed'
-                    : 'modified',
+                  wordCountChange > 0 ?
+                    "added" :
+                    wordCountChange < 0 ?
+                      "removed" :
+                      "modified",
                 wordCountChange,
                 sectionCountChange,
                 impact:
-                  Math.abs(wordCountChange) > 10000
-                    ? 'high'
-                    : Math.abs(wordCountChange) > 5000
-                    ? 'medium'
-                    : 'low',
+                  Math.abs(wordCountChange) > 10000 ?
+                    "high" :
+                    Math.abs(wordCountChange) > 5000 ?
+                      "medium" :
+                      "low",
               };
               batch.set(changeRef, change);
             }
           }
         } catch (error) {
-          console.log('Error checking existing data:', error);
+          console.log("Error checking existing data:", error);
         }
 
         batch.set(agencyRef, metrics);
       }
 
       await batch.commit();
-      console.log('Manual sync completed successfully');
+      console.log("Manual sync completed successfully");
 
       res.json({
         success: true,
-        message: 'Sync completed successfully',
+        message: "Sync completed successfully",
         data: {
           titlesProcessed: ecfrTitles.length,
           agenciesUpdated: agencyMetrics.length,
@@ -397,105 +397,105 @@ export const api = onRequest(async (req, res) => {
     }
 
     switch (req.path) {
-      case '/agencies': {
-        const agenciesSnapshot = await db.collection('agency_metrics').get();
-        const agencies = agenciesSnapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
-        res.json({ success: true, data: agencies });
-        break;
-      }
+    case "/agencies": {
+      const agenciesSnapshot = await db.collection("agency_metrics").get();
+      const agencies = agenciesSnapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+      res.json({success: true, data: agencies});
+      break;
+    }
 
-      case '/wordcount': {
-        const wordCountSnapshot = await db
-          .collection('agency_metrics')
-          .orderBy('totalWords', 'desc')
-          .get();
-        const wordCountData = wordCountSnapshot.docs.map((doc) => ({
-          agency: doc.id,
-          totalWords: doc.data().totalWords,
-          avgWordsPerSection: doc.data().avgWordsPerSection,
-          titleCount: doc.data().titleCount,
-        }));
-        res.json({ success: true, data: wordCountData });
-        break;
-      }
+    case "/wordcount": {
+      const wordCountSnapshot = await db
+        .collection("agency_metrics")
+        .orderBy("totalWords", "desc")
+        .get();
+      const wordCountData = wordCountSnapshot.docs.map((doc) => ({
+        agency: doc.id,
+        totalWords: doc.data().totalWords,
+        avgWordsPerSection: doc.data().avgWordsPerSection,
+        titleCount: doc.data().titleCount,
+      }));
+      res.json({success: true, data: wordCountData});
+      break;
+    }
 
-      case '/checksums': {
-        const checksumSnapshot = await db.collection('agency_metrics').get();
-        const checksumData = checksumSnapshot.docs.map((doc) => ({
-          agency: doc.id,
-          checksum: doc.data().checksum,
-          lastUpdated: doc.data().lastUpdated,
-        }));
-        res.json({ success: true, data: checksumData });
-        break;
-      }
+    case "/checksums": {
+      const checksumSnapshot = await db.collection("agency_metrics").get();
+      const checksumData = checksumSnapshot.docs.map((doc) => ({
+        agency: doc.id,
+        checksum: doc.data().checksum,
+        lastUpdated: doc.data().lastUpdated,
+      }));
+      res.json({success: true, data: checksumData});
+      break;
+    }
 
-      case '/historical-changes': {
-        const changesSnapshot = await db
-          .collection('historical_changes')
-          .orderBy('date', 'desc')
-          .limit(100)
-          .get();
-        const changesData = changesSnapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
-        res.json({ success: true, data: changesData });
-        break;
-      }
+    case "/historical-changes": {
+      const changesSnapshot = await db
+        .collection("historical_changes")
+        .orderBy("date", "desc")
+        .limit(100)
+        .get();
+      const changesData = changesSnapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+      res.json({success: true, data: changesData});
+      break;
+    }
 
-      case '/regulatory-burden': {
-        const burdenSnapshot = await db
-          .collection('agency_metrics')
-          .orderBy('regulatoryBurdenScore', 'desc')
-          .get();
-        const burdenData = burdenSnapshot.docs.map((doc) => ({
-          agency: doc.id,
-          regulatoryBurdenScore: doc.data().regulatoryBurdenScore,
-          complianceComplexityIndex: doc.data().complianceComplexityIndex,
-          deregulationOpportunityScore: doc.data().deregulationOpportunityScore,
-          totalWords: doc.data().totalWords,
-        }));
-        res.json({ success: true, data: burdenData });
-        break;
-      }
+    case "/regulatory-burden": {
+      const burdenSnapshot = await db
+        .collection("agency_metrics")
+        .orderBy("regulatoryBurdenScore", "desc")
+        .get();
+      const burdenData = burdenSnapshot.docs.map((doc) => ({
+        agency: doc.id,
+        regulatoryBurdenScore: doc.data().regulatoryBurdenScore,
+        complianceComplexityIndex: doc.data().complianceComplexityIndex,
+        deregulationOpportunityScore: doc.data().deregulationOpportunityScore,
+        totalWords: doc.data().totalWords,
+      }));
+      res.json({success: true, data: burdenData});
+      break;
+    }
 
-      case '/titles': {
-        const titlesSnapshot = await db
-          .collection('ecfr_titles')
-          .orderBy('wordCount', 'desc')
-          .get();
-        const titlesData = titlesSnapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
-        res.json({ success: true, data: titlesData });
-        break;
-      }
+    case "/titles": {
+      const titlesSnapshot = await db
+        .collection("ecfr_titles")
+        .orderBy("wordCount", "desc")
+        .get();
+      const titlesData = titlesSnapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+      res.json({success: true, data: titlesData});
+      break;
+    }
 
-      default:
-        res.json({
-          success: true,
-          message: 'eCFR Analysis API',
-          endpoints: [
-            '/agencies',
-            '/wordcount',
-            '/checksums',
-            '/historical-changes',
-            '/regulatory-burden',
-            '/titles',
-          ],
-        });
+    default:
+      res.json({
+        success: true,
+        message: "eCFR Analysis API",
+        endpoints: [
+          "/agencies",
+          "/wordcount",
+          "/checksums",
+          "/historical-changes",
+          "/regulatory-burden",
+          "/titles",
+        ],
+      });
     }
   } catch (error) {
-    console.error('API Error:', error);
+    console.error("API Error:", error);
     res.status(500).json({
       success: false,
-      error: 'Internal server error',
-      message: error instanceof Error ? error.message : 'Unknown error',
+      error: "Internal server error",
+      message: error instanceof Error ? error.message : "Unknown error",
     });
   }
 });

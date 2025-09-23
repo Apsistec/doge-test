@@ -1,23 +1,38 @@
 # Federal Regulations Analysis Dashboard
 
-A comprehensive web application for analyzing Federal Regulations (eCFR) data with advanced metrics, visualization, and integrity verification.
+A comprehensive cross-platform web application for analyzing Federal Regulations (eCFR) data with advanced metrics, visualization, and integrity verification. **Built with Ionic Framework for seamless viewing on any device** - desktop computers, tablets, and smartphones with native-like performance and responsive design. **Follows US Web Design System (USWDS) standards** for government application compliance.
+
+## 🌐 Live Application
+
+**👉 [View Live App](https://doge-coding-test.web.app)**
+
+Visit the live application at: **https://doge-coding-test.web.app**
+
+> **📱 Access from any device!** Built with Ionic Framework for cross-platform compatibility - works perfectly on desktop, tablet, and mobile browsers. The app is deployed on Firebase Hosting and updates automatically with the latest federal regulations data.
+
+[![Firebase Deploy](https://img.shields.io/badge/Firebase-Deployed-orange?logo=firebase&logoColor=white)](https://doge-coding-test.web.app)
+[![Angular](https://img.shields.io/badge/Angular-20-red?logo=angular&logoColor=white)](https://angular.io)
+[![Ionic](https://img.shields.io/badge/Ionic-8-blue?logo=ionic&logoColor=white)](https://ionicframework.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![USWDS](https://img.shields.io/badge/USWDS-Compliant-0f2947?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTEyIDJMMTMuMDkgOC4yNkwyMCA5TDEzLjA5IDE1Ljc0TDEyIDIyTDEwLjkxIDE1Ljc0TDQgOUwxMC45MSA4LjI2TDEyIDJ6Ii8+PC9zdmc+&logoColor=white)](https://designsystem.digital.gov/)
 
 ## 🚀 Features
 
 ### Core Analysis Features
 
 - **Word Count Analysis**: Detailed word count metrics per agency with interactive filtering and sorting
-- **Historical Changes Tracking**: Monitor regulatory changes over time with impact assessment
+- **Historical Changes Tracking**: Monitor regulatory changes over time with impact assessment (currently uses mock data for demonstration)
 - **Data Integrity Verification**: Checksum validation and data consistency monitoring
 - **Custom Metrics**: Advanced regulatory burden scoring and deregulation opportunity assessment
 
 ### Technical Features
 
+- **Cross-Platform Compatibility**: Built with Ionic 8 - runs seamlessly on any device (desktop, tablet, mobile)
 - **Real-time Data Sync**: Daily automatic synchronization with eCFR.gov
 - **Interactive Dashboard**: Corporate-styled overview with key metrics and navigation
-- **Responsive Design**: Optimized for desktop, tablet, and mobile devices
+- **Responsive Design**: Native-like performance with adaptive layouts for all screen sizes
 - **Export Capabilities**: JSON export for all analysis results
-- **Professional UI**: Corporate color scheme with consistent styling
+- **Government-Compliant UI**: US Web Design System (USWDS) styling with federal color palette and accessibility standards
 
 ## 🏗️ Architecture
 
@@ -26,7 +41,7 @@ A comprehensive web application for analyzing Federal Regulations (eCFR) data wi
 - **Angular 20** with standalone components
 - **Ionic 8** for mobile-first UI components
 - **TypeScript** for type safety
-- **SCSS** for advanced styling with corporate theme
+- **SCSS** for advanced styling with US Web Design System (USWDS) theme
 - **Lazy Loading** for optimal performance
 
 ### Backend (Firebase)
@@ -163,6 +178,7 @@ The Firebase Functions provide the following API endpoints:
 - `GET /api/historical-changes` - Get historical changes
 - `GET /api/regulatory-burden` - Get regulatory burden analysis
 - `GET /api/titles` - Get eCFR titles data
+- `POST /api/sync` - Trigger manual data synchronization
 
 ## 🎨 UI Components
 
@@ -171,15 +187,18 @@ The Firebase Functions provide the following API endpoints:
 - **Main Dashboard**: Overview with key metrics and navigation
 - **Word Count Analysis**: Detailed analysis with filtering and charts
 - **Checksum Verification**: Data integrity monitoring
-- **Historical Changes**: Trend analysis (to be implemented)
-- **Custom Metrics**: Advanced regulatory analysis (to be implemented)
+- **Historical Changes**: Trend analysis with mock data for demonstration
+- **Custom Metrics**: Advanced regulatory burden and compliance analysis
 
 ### Styling
 
-- **Corporate Theme**: Professional blue color palette
-- **Responsive Grid**: Ionic grid system with breakpoints
-- **Interactive Cards**: Hover effects and smooth transitions
-- **Status Indicators**: Color-coded badges and progress bars
+- **US Government Standards**: Follows US Web Design System (USWDS) guidelines
+- **Federal Color Palette**: Government-approved colors for accessibility and compliance
+- **USWDS Typography**: System fonts and type scales per federal standards
+- **Responsive Grid**: Ionic grid system with USWDS breakpoints
+- **Interactive Cards**: Hover effects with government-compliant transitions
+- **Status Indicators**: WCAG-compliant color-coded badges and progress bars
+- **Accessibility**: Section 508 and WCAG 2.1 AA compliance
 
 ## 📁 Project Structure
 
@@ -189,12 +208,14 @@ src/
 │   ├── components/         # Angular components
 │   │   ├── dashboard/      # Main dashboard
 │   │   ├── word-count/     # Word count analysis
-│   │   └── checksum/       # Data integrity verification
+│   │   ├── checksum/       # Data integrity verification
+│   │   ├── custom-metrics/ # Regulatory burden analysis
+│   │   └── historical-changes/ # Historical changes tracking
 │   ├── models/             # TypeScript interfaces
 │   ├── services/           # Angular services
 │   └── app.routes.ts       # Application routing
 ├── environments/           # Environment configurations
-├── global.scss            # Global styles with corporate theme
+├── global.scss            # Global styles with USWDS theme
 └── theme/                 # Ionic theme customizations
 
 functions/
@@ -330,36 +351,44 @@ npm run build -- --verbose
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes with proper TypeScript typing
-4. Follow the existing code style and corporate theme
-5. Test thoroughly including mobile responsiveness
-6. Submit a pull request
+4. Follow the existing code style and US Web Design System (USWDS) theme
+5. Ensure accessibility compliance (Section 508, WCAG 2.1 AA)
+6. Test thoroughly including mobile responsiveness
+7. Submit a pull request
 
 ## 📄 License
 
 This project is licensed under the MIT License.
 
-## 🎯 Future Enhancements
+## 📋 Project Information
 
-### Planned Features
+- **Project Name**: Federal Regulations Analysis Dashboard
+- **Version**: 0.0.1
+- **Repository**: [doge-test](https://github.com/Apsistec/doge-test)
+- **Live Application**: [https://doge-coding-test.web.app](https://doge-coding-test.web.app)
+- **Firebase Project**: `doge-coding-test`
+- **Framework**: Angular 20 + Ionic 8
+- **Backend**: Firebase (Functions, Firestore, Hosting)
 
-- Historical changes visualization component
-- Advanced filtering and search capabilities
-- Email alerts for significant regulatory changes
-- PDF report generation
-- Advanced analytics and machine learning insights
-- Multi-agency comparison tools
-- Regulatory impact predictions
+## 👥 Team & Contact
 
-### Technical Improvements
+- **Organization**: Apsistec
+- **Developer**: Douglas White <https://douglaswhite.app>
+- **Project Type**: Federal Regulations Analysis Platform
+- **Last Updated**: September 2025
+- **Status**: Production Ready
 
-- Progressive Web App (PWA) capabilities
-- Enhanced caching strategies
-- Real-time updates via WebSocket
-- Advanced data visualization with Chart.js integration
-- Accessibility improvements (WCAG compliance)
+## 📊 Project Stats
+
+- **Frontend Framework**: Angular 20 with Ionic 8
+- **Build Tool**: Angular CLI 20
+- **Package Manager**: npm
+- **Code Quality**: ESLint + TypeScript 5.9 strict mode
+- **Deployment**: Firebase Hosting with automated CI/CD
+- **Performance**: Optimized bundles with lazy loading
 
 ---
 
-**Built with**: Angular 20, Ionic 8, Firebase, TypeScript, and SCSS
+**Built with**: Angular 20, Ionic 8, Firebase, TypeScript, SCSS, and US Web Design System (USWDS)
 
 **For Support**: Check Firebase Console logs and Angular DevTools for debugging information.

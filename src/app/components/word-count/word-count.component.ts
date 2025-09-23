@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -88,6 +88,10 @@ import {
   ],
 })
 export class WordCountComponent implements OnInit, OnDestroy {
+  private chartService = inject(ChartDataService);
+  private utils = inject(UtilityService);
+  private dataSyncService = inject(DataSyncService);
+
   private destroy$ = new Subject<void>();
 
   // Data properties
@@ -118,11 +122,10 @@ export class WordCountComponent implements OnInit, OnDestroy {
   topAgency = { name: '', count: 0 };
   totalAgencies = 0;
 
-  constructor(
-    private chartService: ChartDataService,
-    private utils: UtilityService,
-    private dataSyncService: DataSyncService
-  ) {}
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
+  constructor() {}
 
   ngOnInit() {
     this.setupDataSubscription();

@@ -21,10 +21,10 @@ import {
   IonBackButton,
   IonButtons,
   IonAlert,
-  IonProgressBar,
   IonRefresher,
   IonRefresherContent,
   IonModal,
+  IonList,
 } from '@ionic/angular/standalone';
 
 import { Subject, takeUntil } from 'rxjs';
@@ -69,10 +69,10 @@ interface ChecksumValidation {
     IonBackButton,
     IonButtons,
     IonAlert,
-    IonProgressBar,
     IonRefresher,
     IonRefresherContent,
     IonModal,
+    IonList,
   ],
 })
 export class ChecksumComponent implements OnInit, OnDestroy {
@@ -95,6 +95,7 @@ export class ChecksumComponent implements OnInit, OnDestroy {
   lastValidation: Date | null = null;
   validationProgress = 0;
   showAlert = false;
+  showErrorAlert = false;
   alertMessage = '';
   hasInitialized = false;
   showErrorModal = false;
@@ -108,7 +109,6 @@ export class ChecksumComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    console.log('Checksum: Component initializing');
     this.setupDataSubscription();
     // Data is guaranteed to be available through resolver
     this.refreshData();
@@ -116,7 +116,6 @@ export class ChecksumComponent implements OnInit, OnDestroy {
     // Set timeout to show error modal if no data loads after 10 seconds
     setTimeout(() => {
       if (this.isLoading && this.checksumData.length === 0) {
-        console.log('Checksum: Timeout reached, showing error modal');
         this.error = 'Data loading timeout. Please try refreshing.';
         this.isLoading = false;
         this.hasInitialized = true;
@@ -135,11 +134,9 @@ export class ChecksumComponent implements OnInit, OnDestroy {
     this.error = null;
     this.showErrorModal = false;
     this.showNoDataModal = false;
-    console.log('Checksum: Setting up data subscription');
 
     this.dataSyncService.agencies$.pipe(takeUntil(this.destroy$)).subscribe({
       next: (agencies) => {
-        console.log('Checksum: Received agencies data:', agencies.length);
         this.hasInitialized = true;
 
         if (agencies && agencies.length > 0) {
@@ -152,7 +149,7 @@ export class ChecksumComponent implements OnInit, OnDestroy {
           this.isLoading = false;
         } else {
           // Handle empty data case - show modal only after initialization
-          console.log('Checksum: No agencies data available yet');
+
           this.checksumData = [];
           this.updateValidationSummary();
           this.isLoading = false;
@@ -164,7 +161,6 @@ export class ChecksumComponent implements OnInit, OnDestroy {
         }
       },
       error: (error) => {
-        console.error('Checksum: Error loading agencies data:', error);
         this.error = 'Failed to load checksum data';
         this.isLoading = false;
         this.hasInitialized = true;
@@ -174,9 +170,8 @@ export class ChecksumComponent implements OnInit, OnDestroy {
 
     // Also trigger initial sync if no data is available
     const currentAgencies = this.dataSyncService.getCurrentAgencies();
-    console.log('Checksum: Current agencies count:', currentAgencies.length);
+
     if (currentAgencies.length === 0) {
-      console.log('Checksum: No current data, triggering sync');
       this.dataSyncService.syncData().subscribe();
     }
   }
@@ -302,18 +297,14 @@ export class ChecksumComponent implements OnInit, OnDestroy {
   }
 
   refreshData() {
-    console.log('Checksum: Manual refresh triggered');
     this.isLoading = true;
     this.error = null;
     this.showErrorModal = false;
     this.showNoDataModal = false;
 
     this.dataSyncService.syncData().subscribe({
-      next: () => {
-        console.log('Checksum: Manual sync completed');
-      },
+      next: () => {},
       error: (error) => {
-        console.error('Checksum: Manual sync failed:', error);
         this.error = 'Failed to refresh data. Please try again.';
         this.isLoading = false;
         this.showErrorModal = true;
@@ -323,6 +314,11 @@ export class ChecksumComponent implements OnInit, OnDestroy {
 
   dismissAlert() {
     this.showAlert = false;
+    this.showErrorAlert = false;
+  }
+
+  dismissErrorAlert() {
+    this.showErrorAlert = false;
   }
 
   getValidationIcon(status: string): string {
@@ -413,6 +409,33 @@ export class ChecksumComponent implements OnInit, OnDestroy {
     const link = document.createElement('a');
     link.href = url;
     link.download = `ecfr-checksum-validation-${
+      new Date().toISOString().split('T')[0]
+    }.json`;
+    link.click();
+    window.URL.revokeObjectURL(url);
+  }
+
+  exportData() {
+    const exportData = {
+      generatedAt: new Date().toISOString(),
+      totalRecords: this.checksumData.length,
+      statistics: {
+        integrityScore: this.getIntegrityScore(),
+        totalVerified: this.validationSummary.verified,
+        totalInvalid: this.validationSummary.invalid,
+        totalErrors: this.validationSummary.errors,
+        lastValidation: this.lastValidation?.toISOString() || null,
+      },
+      data: this.checksumData,
+    };
+
+    const blob = new Blob([JSON.stringify(exportData, null, 2)], {
+      type: 'application/json',
+    });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `data-integrity-export-${
       new Date().toISOString().split('T')[0]
     }.json`;
     link.click();
