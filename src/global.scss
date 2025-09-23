@@ -34,4 +34,222 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+// @import '@ionic/angular/css/palettes/dark.system.css';
+
+/**
+ * Corporate Theme Variables
+ * -----------------------------------------------------
+ * Custom corporate styling for Federal Regulations Analysis
+ */
+
+:root {
+    /* Corporate Color Palette */
+    --ion-color-primary: #1a365d;
+    --ion-color-primary-rgb: 26, 54, 93;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: #173052;
+    --ion-color-primary-tint: #31476d;
+
+    --ion-color-secondary: #2b6cb0;
+    --ion-color-secondary-rgb: 43, 108, 176;
+    --ion-color-secondary-contrast: #ffffff;
+    --ion-color-secondary-contrast-rgb: 255, 255, 255;
+    --ion-color-secondary-shade: #265f9b;
+    --ion-color-secondary-tint: #4079b8;
+
+    --ion-color-tertiary: #3182ce;
+    --ion-color-tertiary-rgb: 49, 130, 206;
+    --ion-color-tertiary-contrast: #ffffff;
+    --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+    --ion-color-tertiary-shade: #2b72b5;
+    --ion-color-tertiary-tint: #458fd3;
+
+    --ion-color-success: #38a169;
+    --ion-color-success-rgb: 56, 161, 105;
+    --ion-color-success-contrast: #ffffff;
+    --ion-color-success-contrast-rgb: 255, 255, 255;
+    --ion-color-success-shade: #318e5c;
+    --ion-color-success-tint: #4cab78;
+
+    --ion-color-warning: #d69e2e;
+    --ion-color-warning-rgb: 214, 158, 46;
+    --ion-color-warning-contrast: #ffffff;
+    --ion-color-warning-contrast-rgb: 255, 255, 255;
+    --ion-color-warning-shade: #bc8b28;
+    --ion-color-warning-tint: #daa843;
+
+    --ion-color-danger: #e53e3e;
+    --ion-color-danger-rgb: 229, 62, 62;
+    --ion-color-danger-contrast: #ffffff;
+    --ion-color-danger-contrast-rgb: 255, 255, 255;
+    --ion-color-danger-shade: #ca3737;
+    --ion-color-danger-tint: #e85151;
+
+    /* Corporate Background Colors */
+    // --ion-background-color: #f7fafc;
+    // --ion-background-color-rgb: 247, 250, 252;
+
+    --ion-text-color: #1a202c;
+    --ion-text-color-rgb: 26, 32, 44;
+
+    /* Toolbar Styling */
+    --ion-toolbar-background: var(--ion-color-primary);
+    --ion-toolbar-color: var(--ion-color-primary-contrast);
+
+    /* Card Styling */
+    --ion-card-background: #ffffff;
+}
+
+/**
+ * Global Typography
+ * -----------------------------------------------------
+ */
+
+* {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+    color: var(--ion-color-primary);
+}
+
+/**
+ * Custom Utility Classes
+ * -----------------------------------------------------
+ */
+
+.text-corporate-primary {
+    color: var(--ion-color-primary) !important;
+}
+
+.text-corporate-secondary {
+    color: var(--ion-color-secondary) !important;
+}
+
+.bg-corporate-light {
+    background-color: #f7fafc !important;
+}
+
+.border-corporate {
+    border: 1px solid #e5e7eb !important;
+}
+
+.shadow-corporate {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.rounded-corporate {
+    border-radius: 12px !important;
+}
+
+/* Badge Styles */
+.badge-success {
+    background: var(--ion-color-success) !important;
+    color: white !important;
+}
+
+.badge-warning {
+    background: var(--ion-color-warning) !important;
+    color: white !important;
+}
+
+.badge-danger {
+    background: var(--ion-color-danger) !important;
+    color: white !important;
+}
+
+.badge-secondary {
+    background: #6b7280 !important;
+    color: white !important;
+}
+
+.badge-info {
+    background: var(--ion-color-tertiary) !important;
+    color: white !important;
+}
+
+/* Score Color Classes */
+.score-critical {
+    color: var(--ion-color-danger) !important;
+}
+
+.score-high {
+    color: var(--ion-color-warning) !important;
+}
+
+.score-medium {
+    color: var(--ion-color-secondary) !important;
+}
+
+.score-low {
+    color: var(--ion-color-success) !important;
+}
+
+.score-excellent {
+    color: var(--ion-color-success) !important;
+}
+
+.score-good {
+    color: var(--ion-color-tertiary) !important;
+}
+
+.score-fair {
+    color: var(--ion-color-warning) !important;
+}
+
+.score-poor {
+    color: var(--ion-color-danger) !important;
+}
+
+/**
+ * Animation Utilities
+ * -----------------------------------------------------
+ */
+
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/**
+ * Loading States
+ * -----------------------------------------------------
+ */
+
+.loading-spinner {
+    --color: var(--ion-color-primary);
+}
+
+.loading-text {
+    color: #6b7280;
+    font-size: 1rem;
+    text-align: center;
+    margin-top: 1rem;
+}

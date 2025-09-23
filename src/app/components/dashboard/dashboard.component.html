@@ -1,0 +1,492 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title class="dashboard-title">
+      <ion-icon name="business-outline" class="title-icon"></ion-icon>
+      Federal Regulations Analysis
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="light" fill="clear" (click)="openHelpModal()">
+        <ion-icon color="light" name="help-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+
+      <ion-button fill="clear" color="light" [disabled]="syncInProgress" (click)="refreshData()">
+        <ion-icon color="light" name="refresh-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+
+      <ion-button fill="clear" color="light" [disabled]="syncInProgress" (click)="triggerSync()">
+        @if (!syncInProgress) {
+        <ion-icon color="light" name="cloud-download-outline" slot="icon-only"></ion-icon>
+        }
+        @if (syncInProgress) {
+        <ion-spinner name="crescent"></ion-spinner>
+        }
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="dashboard-content">
+  <ion-refresher slot="fixed" (ionRefresh)="refreshData($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading State -->
+  @if (isLoading) {
+  <div class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Loading regulatory data...</p>
+  </div>
+  }
+
+  <!-- Error Alert -->
+  <ion-alert [isOpen]="showAlert" header="Error" [message]="error" [buttons]="['OK']" (didDismiss)="dismissAlert()">
+  </ion-alert>
+
+  <!-- Dashboard Content -->
+  @if (!isLoading) {
+  <div class="dashboard-container">
+
+    @if (!summary) {
+    <ion-card class="no-data-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="cloud-download-outline"></ion-icon>
+          Welcome to eCFR Analysis
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>No regulatory data loaded yet. Use the sync button below to fetch the latest eCFR data.</p>
+      </ion-card-content>
+    </ion-card>
+    }
+
+    @if (summary) {
+    <ion-grid class="summary-grid">
+      <ion-row>
+        <ion-col size="12" size-md="6" size-lg="3">
+          <ion-card class="summary-card">
+            <ion-card-content>
+              <div class="stat-container">
+                <ion-icon name="business-outline" class="stat-icon primary"></ion-icon>
+                <div class="stat-content">
+                  <h3>{{ summary.totalAgencies }}</h3>
+                  <p>Federal Agencies</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-md="6" size-lg="3">
+          <ion-card class="summary-card">
+            <ion-card-content>
+              <div class="stat-container">
+                <ion-icon name="document-text-outline" class="stat-icon secondary"></ion-icon>
+                <div class="stat-content">
+                  <h3>{{ formatNumber(summary.totalWords) }}</h3>
+                  <p>Total Words</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-md="6" size-lg="3">
+          <ion-card class="summary-card">
+            <ion-card-content>
+              <div class="stat-container">
+                <ion-icon name="analytics-outline" class="stat-icon warning"></ion-icon>
+                <div class="stat-content">
+                  <h3 [class]="getScoreColorClass(summary.avgBurdenScore)">
+                    {{ summary.avgBurdenScore }}
+                  </h3>
+                  <p>Avg Burden Score</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-md="6" size-lg="3">
+          <ion-card class="summary-card">
+            <ion-card-content>
+              <div class="stat-container">
+                <ion-icon name="time-outline" color="success" class="stat-icon success"></ion-icon>
+                <div class="stat-content">
+                  <h3>{{ summary.recentChanges }}</h3>
+                  <p>Recent Changes</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-card class="quick-stats-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="analytics-outline"></ion-icon>
+          Quick Statistics
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-grid>
+          <ion-row>
+            <ion-col size="6" size-md="3">
+              <div class="quick-stat">
+                <span class="quick-stat-value">{{ quickStats.totalRegulations }}</span>
+                <span class="quick-stat-label">Total Regulations</span>
+              </div>
+            </ion-col>
+            <ion-col size="6" size-md="3">
+              <div class="quick-stat">
+                <span class="quick-stat-value">{{ quickStats.avgComplexity }}</span>
+                <span class="quick-stat-label">Avg Complexity</span>
+              </div>
+            </ion-col>
+            <ion-col size="6" size-md="3">
+              <div class="quick-stat">
+                <span class="quick-stat-value high-burden">{{ quickStats.highBurdenCount }}</span>
+                <span class="quick-stat-label">High Burden</span>
+              </div>
+            </ion-col>
+            <ion-col size="6" size-md="3">
+              <div class="quick-stat">
+                <span class="quick-stat-value recent-changes">{{ quickStats.recentChangeCount }}</span>
+                <span class="quick-stat-label">This Week</span>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-grid class="analysis-grid">
+      <ion-row>
+        <ion-col size="12" size-md="6">
+          <ion-card class="analysis-card" button (click)="navigateToWordCount()">
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="document-text-outline"></ion-icon>
+                Regulation Word Count
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>Analyze the size and complexity of regulations across different federal agencies.</p>
+              <div class="card-preview">
+                @for (agency of topBurdenAgencies.slice(0, 4); track agency.label) {
+                <ion-chip [style.--background]="agency.color">
+                  {{ agency.label }}: {{ formatNumber(agency.value) }}
+                </ion-chip>
+                }
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-md="6">
+          <ion-card class="analysis-card" button (click)="navigateToHistoricalChanges()">
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="trending-up-outline"></ion-icon>
+                Historical Changes
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>Track regulatory changes over time with impact analysis and trend identification.</p>
+              <div class="card-preview">
+                @for (change of recentChanges.slice(0, 3); track change.agency) {
+                <div class="change-preview">
+                  <ion-badge [class]="getImpactBadgeClass(change.impact)">
+                    {{ change.impact }}
+                  </ion-badge>
+                  <div class="change-info">
+                    <ion-label>{{ change.agency }}</ion-label>
+                    <ion-note>
+                      {{ formatRelativeTime(change.date) }}
+                    </ion-note>
+                  </div>
+                </div>
+                }
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-md="6">
+          <ion-card class="analysis-card" button (click)="navigateToChecksums()">
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="shield-checkmark-outline"></ion-icon>
+                Data Integrity
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>Verify data integrity with checksum validation and consistency monitoring.</p>
+              <div class="card-preview">
+                <div class="integrity-status">
+                  <ion-icon name="checkmark-circle-outline" color="success"></ion-icon>
+                  <span>All checksums verified</span>
+                </div>
+                <small>Last check: {{ formatRelativeTime(lastRefresh) }}</small>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-md="6">
+          <ion-card class="analysis-card" button (click)="navigateToCustomMetrics()">
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="analytics-outline"></ion-icon>
+                Custom Metrics
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>Advanced regulatory analysis including burden scoring and deregulation opportunities.</p>
+              <div class="card-preview">
+                <div class="metrics-preview">
+                  <span>Burden Score: {{ summary.avgBurdenScore }}</span>
+                  <span>High Priority: {{ quickStats.highBurdenCount }} agencies</span>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    @if (topBurdenAgencies.length > 0) {
+    <ion-card class="top-agencies-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="warning-outline"></ion-icon>
+          Top Regulatory Burden Agencies
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="agency-list">
+          @for (agency of topBurdenAgencies; track agency.label; let i = $index) {
+          <ion-item class="agency-item">
+            <div slot="start" class="rank-badge">{{ i + 1 }}</div>
+            <ion-label>
+              <h3>{{ agency.label }}</h3>
+              <p>Burden Score: {{ agency.value }}</p>
+            </ion-label>
+            <div slot="end" class="score-indicator">
+              <div class="score-bar">
+                <div class="score-fill" [style.width.%]="agency.value"
+                  [style.background-color]="getBurdenScoreColor(agency.value)">
+                </div>
+              </div>
+            </div>
+          </ion-item>
+          }
+        </div>
+      </ion-card-content>
+    </ion-card>
+    }
+    }
+
+
+
+    @if (showSystemStatus) {
+    <div class="system-status">
+      <ion-card class="system-status-card">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="information-circle-outline"></ion-icon>
+            System Status
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="status-item">
+            <ion-icon name="checkmark-circle-outline" color="success"></ion-icon>
+            <span>Auto-sync: {{ syncInProgress ? 'Syncing...' : 'Active (15 min intervals)' }}</span>
+          </div>
+          @if (lastRefresh) {
+          <div class="status-item">
+            <ion-icon name="time-outline" color="medium"></ion-icon>
+            <span>Last updated: {{ formatRelativeTime(lastRefresh) }}</span>
+          </div>
+          }
+          <div class="status-item">
+            <ion-icon name="server-outline" color="success"></ion-icon>
+            <span>Backend: Connected</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+    }
+
+  </div>
+  }
+
+  <!-- Help Modal -->
+  <ion-modal [isOpen]="showHelpModal" (didDismiss)="closeHelpModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>eCFR Analysis Help</ion-title>
+          <ion-buttons slot="end">
+            <ion-button fill="clear" color="light" (click)="closeHelpModal()">
+              <ion-icon name="close-outline" color="light" slot="icon-only"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="help-modal-content">
+        <div class="help-content">
+          <ion-card class="help-section">
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="information-circle-outline" color="light"></ion-icon>
+                What is eCFR Analysis?
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>This application analyzes federal regulations from the Electronic Code of Federal Regulations (eCFR) to
+                provide insights into regulatory complexity, word counts, and data integrity across government agencies.
+              </p>
+            </ion-card-content>
+          </ion-card>
+
+          <ion-card class="help-section">
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="document-text-outline" color="light"></ion-icon>
+                Key Features
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <ion-list class="help-list">
+                <ion-item>
+                  <ion-icon name="analytics-outline" slot="start" color="light"></ion-icon>
+                  <ion-label>
+                    <h3>Word Count Analysis</h3>
+                    <p>View total words and sections per agency, with ranking and percentage breakdowns.</p>
+                  </ion-label>
+                </ion-item>
+
+                <ion-item>
+                  <ion-icon name="shield-checkmark-outline" slot="start" color="light"></ion-icon>
+                  <ion-label>
+                    <h3>Data Integrity Verification</h3>
+                    <p>Checksum validation ensures data consistency and detects any changes or corruption.</p>
+                  </ion-label>
+                </ion-item>
+
+                <ion-item>
+                  <ion-icon name="business-outline" slot="start" color="light"></ion-icon>
+                  <ion-label>
+                    <h3>Custom Metrics</h3>
+                    <p>Regulatory burden scores, compliance complexity, and deregulation opportunities.</p>
+                  </ion-label>
+                </ion-item>
+              </ion-list>
+            </ion-card-content>
+          </ion-card>
+
+          <ion-card class="help-section">
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="refresh-outline" color="light"></ion-icon>
+                How to Use
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <div class="help-steps">
+                <div class="help-step">
+                  <div class="step-number">1</div>
+                  <div class="step-content">
+                    <h4>Data Synchronization</h4>
+                    <p>The app automatically syncs data every 15 minutes. Use the sync button (☁️) for manual updates.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="help-step">
+                  <div class="step-number">2</div>
+                  <div class="step-content">
+                    <h4>Navigate Analysis Pages</h4>
+                    <p>Click on any analysis card to view detailed breakdowns and charts for that specific metric.</p>
+                  </div>
+                </div>
+
+                <div class="help-step">
+                  <div class="step-number">3</div>
+                  <div class="step-content">
+                    <h4>Export Data</h4>
+                    <p>Use export buttons on individual pages to download detailed reports in JSON format.</p>
+                  </div>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+
+          <ion-card class="help-section">
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="help-circle-outline" color="light"></ion-icon>
+                Understanding the Metrics
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <div class="metric-explanation">
+                <div class="metric-item">
+                  <strong>Regulatory Burden Score:</strong> Measures the relative complexity and volume of regulations
+                  (0-100, higher = more burden)
+                </div>
+                <div class="metric-item">
+                  <strong>Compliance Complexity Index:</strong> Indicates how difficult regulations are to understand
+                  and comply with
+                </div>
+                <div class="metric-item">
+                  <strong>Deregulation Opportunity Score:</strong> Identifies potential areas for regulatory
+                  simplification
+                </div>
+                <div class="metric-item">
+                  <strong>Total Regulations:</strong> Current count of CFR (Code of Federal Regulations) titles across
+                  all agencies being tracked
+                </div>
+                <div class="metric-item">
+                  <strong>Integrity Score:</strong> Percentage of data that passes checksum validation (aim for 100%)
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+
+          <ion-card class="help-section">
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="bar-chart-outline" color="light"></ion-icon>
+                Agency Score Indicators
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <div class="metric-explanation">
+                <div class="metric-item">
+                  <strong>Progress Bars:</strong> The colored bars next to each agency in the "Top Regulatory Burden
+                  Agencies" section show the relative burden score (0-100) with color coding:
+                  <br>• <span style="color: #E74C3C; font-weight: bold;">Red (67-100):</span> High regulatory burden
+                  <br>• <span style="color: #F1C40F; font-weight: bold;">Yellow (34-66):</span> Medium regulatory burden
+                  <br>• <span style="color: #27AE60; font-weight: bold;">Green (0-33):</span> Low regulatory burden
+                </div>
+                <div class="metric-item">
+                  <strong>Example:</strong> An agency with a score of 75 will show a red bar that is 75% filled,
+                  indicating high regulatory burden.
+                </div>
+                <div class="metric-item">
+                  <strong>Rankings:</strong> Agencies are ranked from highest to lowest burden score, with #1 being the
+                  most regulatory-intensive agency.
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

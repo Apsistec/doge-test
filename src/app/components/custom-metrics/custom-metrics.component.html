@@ -1,0 +1,292 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Custom Metrics</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" color="light" (click)="openHelpModal()">
+        <ion-icon name="help-circle-outline" color="light" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" color="light" [disabled]="isLoading" (click)="refreshData()">
+        <ion-icon name="refresh-outline" color="light" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="custom-metrics-content">
+  <ion-refresher slot="fixed" (ionRefresh)="refreshData()">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading State -->
+  @if (isLoading) {
+  <div class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Loading custom metrics data...</p>
+  </div>
+  }
+
+  <!-- Error Alert -->
+  <ion-alert [isOpen]="showErrorAlert" header="Error" [message]="error" [buttons]="['OK']"
+    (didDismiss)="dismissErrorAlert()"></ion-alert>
+
+  <!-- Content -->
+  @if (!isLoading) {
+  <div class="content-container">
+
+    <!-- Header Section -->
+    <div class="header-section">
+      <ion-card class="header-card">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="analytics-outline"></ion-icon>
+            Custom Regulatory Metrics
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Advanced analysis of regulatory burden, compliance complexity, and deregulation opportunities
+            across federal agencies.</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Summary Statistics -->
+    <div class="stats-section">
+      <ion-card class="stats-card">
+        <ion-card-content>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6" size-md="3" class="stat-col">
+                <div class="stat-item">
+                  <div class="stat-number"
+                    [style.color]="avgBurdenScore >= 70 ? 'var(--ion-color-danger)' : avgBurdenScore >= 50 ? 'var(--ion-color-warning)' : 'var(--ion-color-success)'">
+                    {{ avgBurdenScore }}
+                  </div>
+                  <div class="stat-label">Avg Burden Score</div>
+                  <ion-icon name="warning-outline" class="stat-icon"></ion-icon>
+                </div>
+              </ion-col>
+              <ion-col size="6" size-md="3" class="stat-col">
+                <div class="stat-item">
+                  <div class="stat-number"
+                    [style.color]="avgComplexityIndex >= 70 ? 'var(--ion-color-danger)' : avgComplexityIndex >= 50 ? 'var(--ion-color-warning)' : 'var(--ion-color-success)'">
+                    {{ avgComplexityIndex }}
+                  </div>
+                  <div class="stat-label">Avg Complexity</div>
+                  <ion-icon name="document-text-outline" class="stat-icon"></ion-icon>
+                </div>
+              </ion-col>
+              <ion-col size="6" size-md="3" class="stat-col">
+                <div class="stat-item">
+                  <div class="stat-number"
+                    [style.color]="avgDeregulationScore >= 60 ? 'var(--ion-color-success)' : 'var(--ion-color-warning)'">
+                    {{ avgDeregulationScore }}
+                  </div>
+                  <div class="stat-label">Dereg Opportunity</div>
+                  <ion-icon name="trending-up-outline" class="stat-icon"></ion-icon>
+                </div>
+              </ion-col>
+              <ion-col size="6" size-md="3" class="stat-col">
+                <div class="stat-item">
+                  <div class="stat-number"
+                    [style.color]="highBurdenAgencies > 0 ? 'var(--ion-color-danger)' : 'var(--ion-color-success)'">
+                    {{ highBurdenAgencies }}
+                  </div>
+                  <div class="stat-label">High Burden</div>
+                  <div class="stat-sublabel">of {{ totalAgencies }} agencies</div>
+                  <ion-icon name="business-outline" class="stat-icon"></ion-icon>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- No Data State -->
+    @if (regulatoryBurdenData.length === 0 && !isLoading) {
+    <ion-card class="no-data-card">
+      <ion-card-content class="no-data-content">
+        <ion-icon name="analytics-outline" class="no-data-icon"></ion-icon>
+        <h3>No Metrics Data</h3>
+        <p>Custom regulatory metrics are not available. Data may still be calculating.</p>
+        <ion-button fill="solid" (click)="refreshData()">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Refresh Data
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+    }
+
+    <!-- Metrics List -->
+    @if (regulatoryBurdenData.length > 0) {
+    <div class="metrics-section">
+      <div class="section-header">
+        <h2>Agency Regulatory Analysis</h2>
+        <ion-button fill="outline" size="small" (click)="exportData()">
+          <ion-icon name="download-outline" slot="start"></ion-icon>
+          Export Data
+        </ion-button>
+      </div>
+
+      <div class="metrics-list">
+        @for (agency of regulatoryBurdenData; track agency.agency; let i = $index) {
+        <ion-card class="metrics-card">
+          <ion-card-content>
+            <div class="metrics-header">
+              <div class="agency-info">
+                <div class="rank-badge">{{ i + 1 }}</div>
+                <div class="agency-details">
+                  <h3 class="agency-name">{{ agency.agency }}</h3>
+                  <p class="agency-size">{{ formatNumber(agency.totalWords) }} words</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-item">
+                <div class="metric-header">
+                  <span class="metric-label">Regulatory Burden</span>
+                  <span class="metric-value"
+                    [style.color]="agency.regulatoryBurdenScore >= 70 ? 'var(--ion-color-danger)' : agency.regulatoryBurdenScore >= 40 ? 'var(--ion-color-warning)' : 'var(--ion-color-success)'">
+                    {{ agency.regulatoryBurdenScore }}
+                  </span>
+                </div>
+                <ion-progress-bar [value]="agency.regulatoryBurdenScore / 100"
+                  [color]="getBurdenScoreColor(agency.regulatoryBurdenScore)">
+                </ion-progress-bar>
+              </div>
+
+              <div class="metric-item">
+                <div class="metric-header">
+                  <span class="metric-label">Compliance Complexity</span>
+                  <span class="metric-value"
+                    [style.color]="agency.complianceComplexityIndex >= 70 ? 'var(--ion-color-danger)' : agency.complianceComplexityIndex >= 40 ? 'var(--ion-color-warning)' : 'var(--ion-color-success)'">
+                    {{ agency.complianceComplexityIndex }}
+                  </span>
+                </div>
+                <ion-progress-bar [value]="agency.complianceComplexityIndex / 100"
+                  [color]="getComplexityColor(agency.complianceComplexityIndex)">
+                </ion-progress-bar>
+              </div>
+
+              <div class="metric-item">
+                <div class="metric-header">
+                  <span class="metric-label">Deregulation Opportunity</span>
+                  <span class="metric-value"
+                    [style.color]="agency.deregulationOpportunityScore >= 60 ? 'var(--ion-color-success)' : 'var(--ion-color-warning)'">
+                    {{ agency.deregulationOpportunityScore }}
+                  </span>
+                </div>
+                <ion-progress-bar [value]="agency.deregulationOpportunityScore / 100"
+                  [color]="getDeregulationColor(agency.deregulationOpportunityScore)">
+                </ion-progress-bar>
+              </div>
+            </div>
+
+            <div class="recommendation-section">
+              <div class="recommendation" [class]="getRecommendationColor(agency)">
+                <span>{{ getRecommendation(agency) }}</span>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+        }
+      </div>
+
+    </div>
+    }
+  </div>
+  }
+</ion-content>
+
+<!-- Help Modal -->
+<ion-modal [isOpen]="showHelpModal" (didDismiss)="closeHelpModal()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Custom Metrics Help</ion-title>
+        <ion-buttons slot="end">
+          <ion-button fill="clear" color="light" (click)="closeHelpModal()">
+            <ion-icon name="close-outline" color="light" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="help-modal-content">
+      <div class="help-section">
+        <h2>
+          <ion-icon name="information-circle-outline" color="light" class="help-icon"></ion-icon>
+          What are Custom Regulatory Metrics?
+        </h2>
+        <p>These advanced metrics evaluate regulatory frameworks across agencies to identify burden levels,
+          compliance complexity, and opportunities for streamlining government regulations.</p>
+      </div>
+
+      <div class="help-section">
+        <h3>
+          <ion-icon name="analytics-outline" color="light" class="help-icon"></ion-icon>
+          Key Metrics Explained
+        </h3>
+        <ion-list lines="none" class="help-list">
+          <ion-item>
+            <ion-icon name="warning-outline" color="light" slot="start"></ion-icon>
+            <ion-label>
+              <h4>Regulatory Burden Score (0-100)</h4>
+              <p>Measures the overall regulatory load on businesses and individuals. Higher scores
+                indicate more burdensome regulations.</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="document-text-outline" color="light" slot="start"></ion-icon>
+            <ion-label>
+              <h4>Compliance Complexity Index (0-100)</h4>
+              <p>Evaluates how difficult regulations are to understand and follow. Higher scores mean more
+                complex compliance requirements.</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="trending-up-outline" color="light" slot="start"></ion-icon>
+            <ion-label>
+              <h4>Deregulation Opportunity Score (0-100)</h4>
+              <p>Identifies potential for regulatory simplification. Higher scores suggest good
+                opportunities for streamlining.</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </div>
+
+      <div class="help-section">
+        <h3>
+          <ion-icon name="shield-checkmark-outline" color="light" class="help-icon"></ion-icon>
+          Understanding Recommendations
+        </h3>
+        <ul>
+          <li><strong>High Priority:</strong> Agencies with high burden and good deregulation opportunities
+          </li>
+          <li><strong>Medium Priority:</strong> Agencies with complex compliance requirements that could be
+            simplified</li>
+          <li><strong>Opportunity:</strong> Agencies with potential for removing redundant regulations</li>
+          <li><strong>Maintain:</strong> Agencies with balanced regulatory frameworks</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <h3>
+          <ion-icon name="business-outline" color="light" class="help-icon"></ion-icon>
+          Color Coding System
+        </h3>
+        <ul>
+          <li><strong style="color: var(--ion-color-danger);">Red (70-100):</strong> High burden or complexity
+            requiring attention</li>
+          <li><strong style="color: var(--ion-color-warning);">Yellow (40-69):</strong> Moderate levels that
+            may need monitoring</li>
+          <li><strong style="color: var(--ion-color-success);">Green (0-39):</strong> Low burden or good
+            opportunities</li>
+        </ul>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

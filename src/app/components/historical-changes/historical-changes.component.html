@@ -1,0 +1,253 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Historical Changes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" color="light" (click)="openHelpModal()">
+        <ion-icon name="help-circle-outline" color="light" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" color="light" [disabled]="isLoading" (click)="refreshData()">
+        <ion-icon name="refresh-outline" color="light" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="historical-changes-content">
+  <ion-refresher slot="fixed" (ionRefresh)="refreshData()">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading State -->
+  @if (isLoading) {
+  <div class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Loading historical change data...</p>
+  </div>
+  }
+
+  <!-- Error Alert -->
+  <ion-alert [isOpen]="showErrorAlert" header="Error" [message]="error" [buttons]="['OK']"
+    (didDismiss)="dismissErrorAlert()"></ion-alert>
+
+  <!-- Content -->
+  @if (!isLoading) {
+  <div class="content-container">
+
+    <!-- Header Section -->
+    <div class="header-section">
+      <ion-card class="header-card">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="trending-up-outline"></ion-icon>
+            Regulatory Change Analytics
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Track regulatory modifications, additions, and removals across federal agencies to understand regulatory
+            evolution patterns.</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Summary Statistics -->
+    <div class="stats-section">
+      <ion-card class="stats-card">
+        <ion-card-content>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6" size-md="3" class="stat-col">
+                <div class="stat-item">
+                  <div class="stat-number">{{ formatNumber(totalChanges) }}</div>
+                  <div class="stat-label">Total Changes</div>
+                  <ion-icon name="document-text-outline" class="stat-icon"></ion-icon>
+                </div>
+              </ion-col>
+              <ion-col size="6" size-md="3" class="stat-col">
+                <div class="stat-item">
+                  <div class="stat-number">{{ recentChanges }}</div>
+                  <div class="stat-label">Recent (30 days)</div>
+                  <ion-icon name="calendar-outline" class="stat-icon"></ion-icon>
+                </div>
+              </ion-col>
+              <ion-col size="6" size-md="3" class="stat-col">
+                <div class="stat-item">
+                  <div class="stat-number">{{ avgChangesPerMonth }}</div>
+                  <div class="stat-label">Avg/Month</div>
+                  <ion-icon name="analytics-outline" class="stat-icon"></ion-icon>
+                </div>
+              </ion-col>
+              <ion-col size="6" size-md="3" class="stat-col">
+                <div class="stat-item">
+                  <div class="stat-number">{{ topChangedAgency.count }}</div>
+                  <div class="stat-label">Most Active</div>
+                  <div class="stat-sublabel">{{ topChangedAgency.name }}</div>
+                  <ion-icon name="business-outline" class="stat-icon"></ion-icon>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- No Data State -->
+    @if (historicalChanges.length === 0 && !isLoading) {
+    <ion-card class="no-data-card">
+      <ion-card-content class="no-data-content">
+        <ion-icon name="time-outline" class="no-data-icon"></ion-icon>
+        <h3>No Historical Data</h3>
+        <p>No regulatory changes found. Data may still be syncing from the federal systems.</p>
+        <ion-button fill="solid" (click)="refreshData()">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Refresh Data
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+    }
+
+    <!-- Changes List -->
+    @if (historicalChanges.length > 0) {
+    <div class="changes-section">
+      <div class="section-header">
+        <h2>Recent Regulatory Changes</h2>
+        <ion-button slot="end" fill="outline" size="small" (click)="exportData()">
+          <ion-icon name="download-outline" slot="start"></ion-icon>
+          Export Data
+        </ion-button>
+      </div>
+
+      <div class="changes-list">
+        @for (change of historicalChanges; track change.agency) {
+        <ion-card class="change-card">
+          <ion-card-content>
+            <div class="change-header">
+              <div class="change-main-info">
+                <h3 class="agency-name">{{ change.agency }}</h3>
+                <p class="change-title">{{ change.title }}</p>
+                <div class="change-meta">
+                  <span class="change-date">{{ formatDate(change.date) }}</span>
+                  <span class="relative-time">({{ formatRelativeTime(change.date) }})</span>
+                </div>
+              </div>
+              <div class="change-badges">
+                <ion-badge [color]="getImpactColor(change.impact)" class="impact-badge">
+                  {{ change.impact | titlecase }} Impact
+                </ion-badge>
+                <div class="change-type-badge" [class]="change.changeType">
+                  {{ change.changeType | titlecase }}
+                </div>
+              </div>
+            </div>
+
+            <div class="change-details">
+              <div class="detail-row">
+                <div class="detail-item">
+                  <ion-icon [name]="getChangeIcon(change.wordCountChange)"
+                    [color]="getChangeColor(change.wordCountChange)"></ion-icon>
+                  <span class="detail-label">Word Count:</span>
+                  <span class="detail-value" [class]="getChangeColor(change.wordCountChange)">
+                    {{ change.wordCountChange > 0 ? '+' : '' }}{{ formatNumber(change.wordCountChange) }}
+                  </span>
+                </div>
+                <div class="detail-item">
+                  <ion-icon name="document-text-outline" color="medium"></ion-icon>
+                  <span class="detail-label">Sections:</span>
+                  <span class="detail-value">
+                    {{ change.sectionCountChange > 0 ? '+' : '' }}{{ change.sectionCountChange }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+        }
+      </div>
+    </div>
+    }
+  </div>
+  }
+
+</ion-content>
+
+<!-- Help Modal -->
+<ion-modal [isOpen]="showHelpModal" (didDismiss)="closeHelpModal()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Historical Changes Help</ion-title>
+        <ion-buttons slot="end">
+          <ion-button fill="clear" color="light" (click)="closeHelpModal()">
+            <ion-icon name="close-outline" color="light" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="help-modal-content">
+      <div class="help-section">
+        <h2>
+          <ion-icon name="information-circle-outline" color="light" class="help-icon"></ion-icon>
+          What is Regulatory Change History?
+        </h2>
+        <p>This page tracks all modifications, additions, and removals in federal regulations over time. It helps you
+          understand how regulatory frameworks evolve and identify trends in government policy changes.</p>
+      </div>
+
+      <div class="help-section">
+        <h3>
+          <ion-icon name="analytics-outline" color="light" class="help-icon"></ion-icon>
+          Key Metrics Explained
+        </h3>
+        <ion-list lines="none" class="help-list">
+          <ion-item>
+            <ion-icon name="trending-up-outline" color="light" slot="start"></ion-icon>
+            <ion-label>
+              <h4>Total Changes</h4>
+              <p>Complete count of regulatory modifications across all agencies</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="calendar-outline" color="light" slot="start"></ion-icon>
+            <ion-label>
+              <h4>Recent Changes</h4>
+              <p>Number of regulatory updates in the last 30 days</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="business-outline" color="light" slot="start"></ion-icon>
+            <ion-label>
+              <h4>Most Active Agency</h4>
+              <p>Agency with the highest number of recent regulatory changes</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </div>
+
+      <div class="help-section">
+        <h3>
+          <ion-icon name="alert-circle-outline" color="light" class="help-icon"></ion-icon>
+          Understanding Change Types
+        </h3>
+        <ul>
+          <li><strong>Added:</strong> New regulations or sections introduced</li>
+          <li><strong>Modified:</strong> Existing regulations updated or revised</li>
+          <li><strong>Removed:</strong> Regulations or sections deleted or sunset</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <h3>
+          <ion-icon name="alert-circle-outline" color="light" class="help-icon"></ion-icon>
+          Impact Levels
+        </h3>
+        <ul>
+          <li><strong>Low Impact:</strong> Minor administrative or technical changes</li>
+          <li><strong>Medium Impact:</strong> Moderate changes affecting some compliance requirements</li>
+          <li><strong>High Impact:</strong> Significant changes with broad compliance implications</li>
+        </ul>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

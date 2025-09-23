@@ -1,0 +1,1047 @@
+.word-count-content {
+  --background: var(--ion-color-gray-50);
+  --color: var(--ion-color-dark);
+}
+
+.word-count-container {
+  padding: 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  gap: 16px;
+  color: var(--ion-color-dark);
+
+  ion-spinner {
+    --color: var(--ion-color-primary);
+  }
+
+  p {
+    margin: 0;
+    font-size: 1rem;
+  }
+}
+
+// Cards
+.stats-card,
+.filters-card,
+.data-card,
+.chart-card,
+.comparison-card {
+  --background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--ion-color-gray-200);
+  margin-bottom: 20px;
+
+  ion-card-header {
+    padding: 20px 20px 0;
+
+    ion-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ion-color-primary);
+      font-size: 1.25rem;
+      font-weight: 600;
+
+      ion-icon {
+        color: var(--ion-color-accent);
+        font-size: 1.5rem;
+      }
+    }
+  }
+
+  ion-card-content {
+    padding: 5px 20px 20px;
+  }
+}
+
+// Statistics Summary
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px;
+  background: var(--ion-color-gray-50);
+  border-radius: 8px;
+  border: 1px solid var(--ion-color-gray-200);
+
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ion-color-primary);
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--ion-color-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+// Filters
+.sort-controls {
+  margin-top: 16px;
+  border-top: 1px solid var(--ion-color-gray-200);
+  padding-top: 16px;
+}
+
+.sort-direction-btn {
+  width: 100%;
+  --border-color: var(--ion-color-accent);
+  --color: var(--ion-color-accent);
+
+  &:hover {
+    --background: var(--ion-color-accent);
+    --color: white;
+  }
+}
+
+.range-filter {
+  margin: 16px 0;
+  padding: 16px;
+  background: var(--ion-color-gray-50);
+  border-radius: 8px;
+  border: 1px solid var(--ion-color-gray-200);
+
+  ion-label {
+    color: var(--ion-color-dark);
+    font-weight: 500;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  ion-range {
+    --bar-background: var(--ion-color-dark);
+    --bar-background-active: var(--ion-color-accent);
+    --knob-background: var(--ion-color-primary);
+    --pin-background: var(--ion-color-dark);
+  }
+}
+
+.filter-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+
+  ion-button {
+    --border-radius: 8px;
+    flex: 1;
+    min-width: 120px;
+
+    &[fill="outline"] {
+      --border-color: var(--ion-color-dark);
+      --color: var(--ion-color-gray-700);
+
+      &:hover {
+        --background: var(--ion-color-dark);
+      }
+    }
+
+    &[fill="solid"] {
+      --background: var(--ion-color-light);
+      --color: white;
+
+      &:hover {
+        --background: var(--ion-color-dark);
+      }
+    }
+  }
+}
+
+// List View
+.word-count-list {
+  background: transparent;
+}
+
+.word-count-item {
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-end: 0;
+  --min-height: 120px;
+  border-bottom: 1px solid var(--ion-color-gray-200);
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--ion-color-gray-50);
+  border-radius: 8px;
+
+  &:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+}
+
+.agency-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--ion-color-primary);
+  color: white;
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-right: 16px;
+}
+
+.agency-stats {
+  margin-top: 8px;
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--ion-color-dark);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-weight: 600;
+      font-size: 0.9rem;
+
+      &.primary {
+        color: var(--ion-color-primary);
+      }
+
+      &.secondary {
+        color: var(--ion-color-secondary);
+      }
+
+      &.percentage {
+        color: var(--ion-color-accent);
+      }
+    }
+  }
+}
+
+.word-progress {
+  display: flex;
+  align-items: center;
+  min-width: 100px;
+  margin-left: 16px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--ion-color-primary);
+  border-radius: 4px;
+  overflow: hidden;
+
+  .progress-fill {
+    height: 100%;
+    transition: width 0.3s ease;
+    border-radius: 4px;
+  }
+}
+
+// Chart View
+.chart-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  padding: 20px;
+  min-width: 800px;
+  height: 300px;
+}
+
+.chart-bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 60px;
+}
+
+.bar-container {
+  height: 200px;
+  width: 40px;
+  display: flex;
+  align-items: end;
+  margin-bottom: 8px;
+}
+
+.bar {
+  width: 100%;
+  min-height: 4px;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.3s ease;
+}
+
+.bar-label {
+  font-size: 0.75rem;
+  color: var(--ion-color-gray-700);
+  text-align: center;
+  margin-bottom: 4px;
+  font-weight: 500;
+  transform: rotate(-45deg);
+  transform-origin: center;
+  white-space: nowrap;
+}
+
+.bar-value {
+  font-size: 0.7rem;
+  color: var(--ion-color-dark);
+  text-align: center;
+  font-weight: 600;
+}
+
+// Comparison View
+.comparison-grid {
+  overflow-x: auto;
+}
+
+.comparison-header {
+  background: var(--ion-color-dark);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  padding: 12px 0;
+  font-weight: 600;
+  color: var(--ion-color-dark);
+
+  ion-col {
+    font-size: 0.875rem;
+    text-align: center;
+  }
+}
+
+.comparison-row {
+  border-bottom: 1px solid var(--ion-color-gray-200);
+  padding: 12px 0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  ion-col {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--ion-color-gray-700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  ion-chip {
+    --color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+}
+
+// Empty State
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+
+  .empty-message {
+    ion-icon {
+      font-size: 4rem;
+      color: var(--ion-color-light);
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      color: var(--ion-color-dark);
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    p {
+      color: var(--ion-color-dark);
+      margin: 0 0 20px;
+    }
+
+    ion-button {
+      --border-color: var(--ion-color-secondary);
+      --color: var(--ion-color-secondary);
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .word-count-container {
+    padding: 12px;
+  }
+
+  .filter-actions {
+    flex-direction: column;
+
+    ion-button {
+      flex: none;
+    }
+  }
+
+  .chart-bars {
+    padding: 12px;
+    min-width: 600px;
+  }
+
+  .bar-label {
+    font-size: 0.6rem;
+  }
+
+  .agency-stats .stat-row {
+    flex-direction: column;
+    align-items: start;
+    gap: 2px;
+  }
+}
+
+@media (min-width: 768px) {
+  .word-count-container {
+    padding: 20px;
+  }
+
+  .filter-actions {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1200px) {
+  .word-count-container {
+    padding: 24px;
+  }
+
+  .chart-bars {
+    min-width: 1000px;
+    height: 400px;
+  }
+
+  .bar-container {
+    height: 300px;
+    width: 50px;
+  }
+}
+
+/* New Layout Styles - Data Integrity Consistent */
+.content-container {
+  padding: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .content-container {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-container {
+    padding: 4px;
+  }
+}
+
+/* Header Section */
+.header-section {
+  margin-bottom: 20px;
+}
+
+.header-card {
+  --background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin: 0;
+
+  ion-card-header {
+    padding-bottom: 8px;
+  }
+
+  ion-card-title {
+    color: var(--ion-color-primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    ion-icon {
+      color: var(--ion-color-secondary);
+      font-size: 1.4rem;
+    }
+  }
+
+  ion-card-content {
+    padding-top: 0;
+
+    p {
+      color: var(--ion-color-dark);
+      line-height: 1.6;
+      margin: 0;
+      font-size: 1rem;
+    }
+  }
+}
+
+/* Summary Card */
+.summary-card {
+  --background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin: 0 0 20px 0;
+
+  ion-card-header {
+    padding-bottom: 8px;
+  }
+
+  ion-card-title {
+    color: var(--ion-color-dark);
+    font-size: 1.3rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    ion-icon {
+      color: var(--ion-color-secondary);
+      font-size: 1.2rem;
+    }
+  }
+}
+
+.primary-metric {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  min-height: 140px;
+}
+
+.metric-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ion-color-secondary), var(--ion-color--light));
+  color: white;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+
+  .metric-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .metric-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+}
+
+.stats-grid {
+  padding: 0;
+
+  .stat-item {
+    text-align: center;
+    padding: 16px 8px;
+
+    .stat-value {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--ion-color-primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ion-color-dark);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .stat-sublabel {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ion-color-dark);
+      font-weight: 400;
+    }
+
+    &.largest .stat-value {
+      color: var(--ion-color-secondary);
+    }
+  }
+}
+
+
+// Search Filter Row - searchbar + filter button + sort indicator + sort direction button
+.search-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 0;
+
+  .search-input {
+    flex: 1;
+    --background: #ffffff;
+    --color: var(--ion-color-dark);
+    --placeholder-color: var(--ion-color-medium);
+    --icon-color: var(--ion-color-medium);
+    --border-radius: 8px;
+    --box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --border: 1px solid var(--ion-color-light-shade);
+    margin: 0;
+  }
+
+  .filter-button .sort-direction-button {
+    flex: 0 0 48px;
+    min-width: 48px;
+    height: 48px;
+    --border-radius: 8px;
+    --color: var(--ion-color-primary);
+    --background: transparent;
+    margin: 0;
+
+    ion-icon {
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    &:hover {
+      --background: var(--ion-color-primary-tint);
+      --color: var(--ion-color-primary-shade);
+    }
+  }
+}
+
+// Sort Popover Content
+.sort-popover-content {
+  --padding-start: 0;
+  --padding-end: 0;
+
+  ion-list {
+    background: transparent;
+
+    ion-list-header {
+      padding-left: 16px;
+
+      h3 {
+        margin: 0;
+        color: var(--ion-color-primary);
+        font-weight: 600;
+      }
+    }
+
+    ion-item {
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --background: transparent;
+
+      ion-radio {
+        --color: var(--ion-color-primary);
+        --color-checked: var(--ion-color-primary);
+      }
+
+      ion-label {
+        color: var(--ion-color-dark);
+        font-weight: 500;
+      }
+
+      ion-button {
+        --color: var(--ion-color-primary);
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+/* Help Modal Styles */
+.help-modal-content {
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+}
+
+.help-section {
+  margin-bottom: 24px;
+
+  h2 {
+    color: var(--ion-color-primary);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h3 {
+    color: var(--ion-color-primary);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  ul {
+    color: var(--ion-color-medium);
+    line-height: 1.6;
+    padding-left: 20px;
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    strong {
+      color: var(--ion-color-dark);
+      font-weight: 600;
+    }
+  }
+}
+
+.help-icon {
+  color: var(--ion-color-primary);
+  font-size: 1.2rem;
+}
+
+.help-list {
+  ion-item {
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    --background: transparent;
+
+    ion-icon {
+      color: var(--ion-color-primary);
+      margin-right: 8px;
+    }
+
+    h4 {
+      color: var(--ion-color-dark);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    p {
+      color: var(--ion-color-medium);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+  }
+}
+
+// Modern Card-Based Agency Layout
+.agency-card {
+  --background: var(--ion-color-light);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 12px;
+  border: 1px solid var(--ion-color-light-shade);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+    border-color: var(--ion-color-primary-tint);
+  }
+
+  ion-card-content {
+    padding: 16px;
+  }
+}
+
+.agency-grid {
+  --ion-grid-padding: 0;
+  --ion-grid-padding-xs: 0;
+  --ion-grid-padding-sm: 0;
+  --ion-grid-padding-md: 0;
+  --ion-grid-padding-lg: 0;
+  --ion-grid-padding-xl: 0;
+}
+
+.rank-chip {
+  --background: var(--ion-color-secondary);
+  --color: var(--ion-color-secondary-contrast);
+  font-weight: 700;
+}
+
+.metrics-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.agency-info {
+  .agency-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ion-color-primary);
+    margin: 0 0 4px 0;
+    line-height: 1.3;
+  }
+
+  .word-count {
+    font-size: 0.9rem;
+    color: var(--ion-color-medium);
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+.progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+
+  .word-progress-bar {
+    --progress-background: var(--ion-color-light-shade);
+    --buffer-background: var(--ion-color-light-shade);
+    height: 8px;
+    border-radius: 4px;
+    width: 100%;
+  }
+
+  .percentage-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ion-color-success);
+  }
+}
+
+.metrics-grid {
+  --ion-grid-padding: 0;
+  --ion-grid-padding-xs: 0;
+  --ion-grid-padding-sm: 0;
+  --ion-grid-padding-md: 0;
+  --ion-grid-padding-lg: 0;
+  --ion-grid-padding-xl: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 12px;
+  background: var(--ion-color-light-tint);
+  border-radius: 8px;
+  border: 1px solid var(--ion-color-light-shade);
+  flex: 1;
+
+  .metric-value {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    display: block;
+  }
+
+  .metric-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+    display: block;
+    margin-top: 2px;
+  }
+}
+
+// Responsive Design for Card Layout
+@media (max-width: 768px) {
+  .agency-card {
+    ion-card-content {
+      padding: 12px;
+    }
+  }
+
+  .agency-info {
+    .agency-name {
+      font-size: 1rem;
+    }
+
+    .word-count {
+      font-size: 0.85rem;
+    }
+  }
+
+  .progress-section {
+    margin-top: 8px;
+
+    .word-progress-bar {
+      height: 6px;
+    }
+
+    .percentage-label {
+      font-size: 0.75rem;
+    }
+  }
+
+  .metric-item {
+    padding: 6px 8px;
+
+    .metric-value {
+      font-size: 0.9rem;
+    }
+
+    .metric-label {
+      font-size: 0.65rem;
+    }
+  }
+
+  .metrics-container {
+    gap: 8px;
+  }
+}
+
+// Tablet landscape optimization (768px - 1024px)
+@media (min-width: 769px) and (max-width: 1024px) {
+  .metric-item {
+    padding: 8px 10px;
+
+    .metric-value {
+      font-size: 1.1rem;
+    }
+
+    .metric-label {
+      font-size: 0.7rem;
+    }
+  }
+
+  .metrics-container {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .agency-card {
+    margin-bottom: 8px;
+    border-radius: 8px;
+
+    ion-card-content {
+      padding: 10px;
+    }
+  }
+
+  .rank-chip {
+    height: 20px;
+    min-width: 28px;
+    font-size: 0.8rem;
+  }
+
+  .agency-info {
+    .agency-name {
+      font-size: 0.95rem;
+    }
+
+    .word-count {
+      font-size: 0.8rem;
+    }
+  }
+
+  .progress-section {
+    margin-top: 8px;
+
+    .percentage-label {
+      font-size: 0.7rem;
+    }
+  }
+
+  .metric-item {
+    padding: 4px 6px;
+
+    .metric-value {
+      font-size: 0.85rem;
+    }
+
+    .metric-label {
+      font-size: 0.6rem;
+    }
+  }
+
+  .metrics-container {
+    gap: 6px;
+  }
+}
+
+// Visual enhancements for better scanning
+.agency-card:nth-child(even) {
+  --background: var(--ion-color-light-tint);
+}
+
+// Improved hover states for better interactivity
+.agency-card:hover {
+  .agency-info .agency-name {
+    color: var(--ion-color-secondary);
+  }
+
+  .rank-chip {
+    --background: var(--ion-color-primary);
+  }
+
+  .word-progress-bar {
+    --color: var(--ion-color-tertiary);
+  }
+
+  .metric-item {
+    background: var(--ion-color-light);
+    border-color: var(--ion-color-primary-tint);
+
+    .metric-value {
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
+// Enhanced search filter row responsiveness
+@media (max-width: 768px) {
+  .search-filter-row {
+    gap: 4px;
+
+    .filter-button,
+    .sort-direction-button {
+      flex: 0 0 40px;
+      min-width: 40px;
+      height: 40px;
+
+      ion-icon {
+        font-size: 20px;
+      }
+    }
+
+    .sort-direction-button ion-icon {
+      font-size: 22px;
+      color: var(--ion-color-secondary) !important;
+    }
+  }
+}

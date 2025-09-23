@@ -1,2 +1,987 @@
-// For information on how to create your own theme, please see:
-// http://ionicframework.com/docs/theming/
+// Federal Regulations Analysis - US Government Official Theme
+// Based on US Web Design System (USWDS) standards
+
+:root {
+  // Primary - US Government Blue (USWDS Blue-60v)
+  --ion-color-primary: #005ea2;
+  --ion-color-primary-rgb: 0, 94, 162;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0050d8;
+  --ion-color-primary-tint: #1a80e6;
+
+  // Secondary - US Government Dark Blue (USWDS Blue-80v)
+  --ion-color-secondary: #112e51;
+  --ion-color-secondary-rgb: 17, 46, 81;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #0f2940;
+  --ion-color-secondary-tint: #1c396b;
+
+  // Tertiary - US Government Navy (USWDS Blue-warm-80v)
+  --ion-color-tertiary: #1f303e;
+  --ion-color-tertiary-rgb: 31, 48, 62;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #1b2a36;
+  --ion-color-tertiary-tint: #35495b;
+
+  // Success - US Government Green (USWDS Green-50v)
+  --ion-color-success: #00a91c;
+  --ion-color-success-rgb: 0, 169, 28;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #008817;
+  --ion-color-success-tint: #22c55e;
+
+  // Warning - US Government Gold (USWDS Gold-30v)
+  --ion-color-warning: #ffbe2e;
+  --ion-color-warning-rgb: 255, 190, 46;
+  --ion-color-warning-contrast: #1b1b1b;
+  --ion-color-warning-contrast-rgb: 27, 27, 27;
+  --ion-color-warning-shade: #e6a824;
+  --ion-color-warning-tint: #ffc947;
+
+  // Danger - US Government Red (USWDS Red-60v)
+  --ion-color-danger: #d54309;
+  --ion-color-danger-rgb: 213, 67, 9;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #b83c08;
+  --ion-color-danger-tint: #e85d1c;
+
+  // Light - US Government Light Gray (USWDS Gray-5)
+  --ion-color-light: #f9f9f9;
+  --ion-color-light-rgb: 249, 249, 249;
+  --ion-color-light-contrast: #1b1b1b;
+  --ion-color-light-contrast-rgb: 27, 27, 27;
+  --ion-color-light-shade: #e6e6e6;
+  --ion-color-light-tint: #fafafa;
+
+  // Medium - US Government Gray (USWDS Gray-50)
+  --ion-color-medium: #71767a;
+  --ion-color-medium-rgb: 113, 118, 122;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #5c6066;
+  --ion-color-medium-tint: #828588;
+
+  // Dark - US Government Dark Gray (USWDS Gray-90)
+  --ion-color-dark: #1b1b1b;
+  --ion-color-dark-rgb: 27, 27, 27;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #161616;
+  --ion-color-dark-tint: #2c2c2c;
+}
+
+// Dark Mode Support
+@media (prefers-color-scheme: dark) {
+  :root {
+    // Adjust primary color for better contrast in dark mode
+    --ion-color-primary: #3b82f6;
+    --ion-color-primary-rgb: 59, 130, 246;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: #2563eb;
+    --ion-color-primary-tint: #60a5fa;
+
+    // Ensure toolbar has good contrast
+    --ion-toolbar-background: #1f2937;
+    --ion-toolbar-color: #f9fafb;
+
+    // Update corporate colors for dark mode
+    --ion-color-: #3b82f6;
+    --ion-color--light: #60a5fa;
+    --ion-color--dark: #2563eb;
+
+    // US Government approved dark backgrounds
+    --usgov-background-primary: #1f2937;
+    --usgov-background-secondary: #111827;
+    --usgov-background-tertiary: #374151;
+
+    --corporate-gray-50: #1f2937;
+    --corporate-gray-100: #374151;
+    --corporate-gray-200: #4b5563;
+    --corporate-gray-300: #6b7280;
+    --corporate-gray-400: #9ca3af;
+    --corporate-gray-500: #d1d5db;
+    --corporate-gray-600: #e5e7eb;
+    --corporate-gray-700: #f3f4f6;
+    --corporate-gray-800: #f9fafb;
+    --corporate-gray-900: #ffffff;
+
+    --corporate-light: #1f2937;
+  }
+}
+
+// Manual dark mode class support
+.dark {
+  --ion-color-primary: #3b82f6;
+  --ion-color-primary-rgb: 59, 130, 246;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #2563eb;
+  --ion-color-primary-tint: #60a5fa;
+
+  --ion-toolbar-background: #1f2937;
+  --ion-toolbar-color: #f9fafb;
+
+  --ion-color-: #3b82f6;
+  --ion-color--light: #60a5fa;
+  --ion-color--dark: #2563eb;
+}
+
+// US Government Official Colors (USWDS) for consistent styling
+:root {
+  // US Government Primary Blues
+  --ion-color-: #005ea2; // USWDS Blue-60v
+  --ion-color--light: #0076d6; // USWDS Blue-50v
+  --ion-color--dark: #0050d8; // USWDS Blue-70v
+
+  --corporate-secondary: #112e51; // USWDS Blue-80v
+  --corporate-secondary-light: #1f303e; // USWDS Blue-warm-80v
+  --corporate-secondary-dark: #0b1426; // USWDS Blue-90v
+
+  --corporate-accent: #00a91c; // USWDS Green-50v
+  --corporate-accent-light: #22c55e; // USWDS Green-40v
+  --corporate-accent-dark: #008817; // USWDS Green-60v
+
+  --corporate-warning: #ffbe2e; // USWDS Gold-30v
+  --corporate-warning-light: #ffc947; // USWDS Gold-20v
+  --corporate-warning-dark: #e6a824; // USWDS Gold-40v
+
+  --corporate-danger: #d54309; // USWDS Red-60v
+  --corporate-danger-light: #e85d1c; // USWDS Red-50v
+  --corporate-danger-dark: #b83c08; // USWDS Red-70v
+
+  // US Government approved background colors
+  --usgov-background-primary: #ffffff;
+  --usgov-background-secondary: #f9f9f9;
+  --usgov-background-tertiary: #f1f3f6;
+
+  // US Government Official Gray Scale (USWDS)
+  --corporate-gray-5: #f9f9f9; // USWDS Gray-5 - lightest backgrounds
+  --corporate-gray-10: #f1f3f6; // USWDS Gray-10 - card backgrounds
+  --corporate-gray-20: #dfe1e2; // USWDS Gray-20 - borders
+  --corporate-gray-30: #a9aeb1; // USWDS Gray-30 - disabled elements
+  --corporate-gray-40: #919395; // USWDS Gray-40 - secondary text
+  --corporate-gray-50: #71767a; // USWDS Gray-50 - body text
+  --corporate-gray-60: #565c65; // USWDS Gray-60 - headings
+  --corporate-gray-70: #3d4551; // USWDS Gray-70 - emphasized text
+  --corporate-gray-80: #2d2e2f; // USWDS Gray-80 - high contrast
+  --corporate-gray-90: #1b1b1b; // USWDS Gray-90 - darkest
+
+  // Legacy gray mapping for backward compatibility
+  --corporate-gray-50: #f9f9f9;
+  --corporate-gray-100: #f1f3f6;
+  --corporate-gray-200: #dfe1e2;
+  --corporate-gray-300: #a9aeb1;
+  --corporate-gray-400: #919395;
+  --corporate-gray-500: #71767a;
+  --corporate-gray-600: #565c65;
+  --corporate-gray-700: #3d4551;
+  --corporate-gray-800: #2d2e2f;
+  --corporate-gray-900: #1b1b1b;
+
+  // US Government approved backgrounds
+  --corporate-light: #ffffff;
+}
+
+// US Government Official Typography (USWDS Standards)
+:root {
+  // USWDS official font stack
+  --ion-font-family: 'Source Sans Pro', 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif;
+
+  // USWDS Heading Styles
+  --ion-heading-font-family: 'Merriweather', Georgia, serif;
+  --ion-heading-font-weight: 700; // USWDS heading weight
+  --ion-heading-line-height: 1.2;
+
+  // USWDS Body Text
+  --ion-text-line-height: 1.5; // USWDS line height
+  --ion-text-font-weight: 400;
+  --ion-text-color: var(--corporate-gray-80);
+}
+
+// Apply USWDS typography hierarchy
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+ion-title,
+.heading {
+  font-family: var(--ion-heading-font-family);
+  font-weight: var(--ion-heading-font-weight);
+  line-height: var(--ion-heading-line-height);
+  color: var(--corporate-gray-90);
+}
+
+// USWDS font sizes
+h1,
+.text-h1 {
+  font-size: 2.5rem;
+}
+
+// 40px
+h2,
+.text-h2 {
+  font-size: 2rem;
+}
+
+// 32px
+h3,
+.text-h3 {
+  font-size: 1.5rem;
+}
+
+// 24px
+h4,
+.text-h4 {
+  font-size: 1.25rem;
+}
+
+// 20px
+h5,
+.text-h5 {
+  font-size: 1.125rem;
+}
+
+// 18px
+h6,
+.text-h6 {
+  font-size: 1rem;
+}
+
+// 16px
+
+// USWDS body text classes
+.text-large {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.text-base {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.text-small {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+// US Government Official Card Styling (USWDS Standards)
+ion-card {
+  // USWDS card styling with official shadows and borders
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 4px; // USWDS standard border radius
+  border: 1px solid var(--corporate-gray-20);
+  background: #ffffff;
+  --background: #ffffff;
+
+  ion-card-header {
+    background: var(--corporate-gray-5);
+    border-bottom: 1px solid var(--corporate-gray-20);
+
+    ion-card-title {
+      color: var(--corporate-gray-90);
+      font-weight: 700; // USWDS heading weight
+      font-size: 1.25rem; // USWDS h3 size
+      padding-bottom: 5px; // Consistent spacing for all card titles
+    }
+
+    ion-card-subtitle {
+      color: var(--corporate-gray-70);
+    }
+  }
+
+  ion-card-content {
+    background: #ffffff;
+    color: var(--corporate-gray-80);
+    line-height: 1.5; // USWDS body text line height
+  }
+
+  &:hover {
+    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.15);
+    border-color: var(--ion-color-);
+  }
+
+  // Government-style focus state
+  &:focus-within {
+    outline: 2px solid var(--ion-color-);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(0, 94, 162, 0.2);
+  }
+}
+
+// US Government Official Button Styling (USWDS Standards)
+ion-button {
+  --border-radius: 4px; // USWDS standard border radius
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 10px;
+  --padding-bottom: 10px;
+  font-weight: 700; // USWDS button font weight
+  letter-spacing: normal;
+  text-transform: none;
+  font-size: 1rem; // USWDS base font size
+  font-family: 'Source Sans Pro', 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif; // USWDS font
+
+  &.button-large {
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    --padding-start: 24px;
+    --padding-end: 24px;
+    font-size: 1.125rem; // USWDS large button size
+  }
+
+  &.button-small {
+    --padding-top: 6px;
+    --padding-bottom: 6px;
+    --padding-start: 12px;
+    --padding-end: 12px;
+    font-size: 0.875rem;
+  }
+
+  // USWDS outline button styling
+  &[fill="outline"] {
+    --border-width: 2px;
+    --border-color: var(--ion-color-);
+    --color: var(--ion-color-);
+    --background: transparent;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 2px var(--ion-color-);
+
+    &:hover {
+      --background: var(--ion-color-);
+      --color: white;
+      --border-color: var(--ion-color--dark);
+      box-shadow: inset 0 0 0 2px var(--ion-color--dark);
+    }
+
+    &:focus {
+      outline: 2px solid var(--ion-color-);
+      outline-offset: 4px;
+      box-shadow: inset 0 0 0 2px var(--ion-color-), 0 0 0 4px rgba(0, 94, 162, 0.2);
+    }
+
+    &[color="secondary"] {
+      --border-color: var(--ion-color-secondary);
+      --color: var(--ion-color-secondary);
+
+      &:hover {
+        --background: var(--ion-color-secondary);
+        --color: white;
+      }
+    }
+
+    &[color="success"] {
+      --border-color: var(--ion-color-success);
+      --color: var(--ion-color-success);
+
+      &:hover {
+        --background: var(--ion-color-success);
+        --color: white;
+      }
+    }
+
+    &[color="warning"] {
+      --border-color: var(--ion-color-warning);
+      --color: var(--ion-color-warning);
+
+      &:hover {
+        --background: var(--ion-color-warning);
+        --color: white;
+      }
+    }
+
+    &[color="danger"] {
+      --border-color: var(--ion-color-danger);
+      --color: var(--ion-color-danger);
+
+      &:hover {
+        --background: var(--ion-color-danger);
+        --color: white;
+      }
+    }
+  }
+
+  // Improved clear button styling (for toolbar buttons)
+  &[fill="clear"] {
+    --color: var(--ion-color-primary);
+    --background: transparent;
+    font-weight: 600;
+
+    &:hover {
+      --background: rgba(30, 58, 138, 0.1);
+    }
+
+    &[disabled] {
+      --color: var(--ion-color-medium);
+      opacity: 0.6;
+    }
+  }
+
+  // USWDS solid button styling
+  &[fill="solid"] {
+    --background: var(--ion-color-);
+    --color: white;
+    font-weight: 700;
+    box-shadow: none; // USWDS buttons don't use shadows by default
+
+    &:hover {
+      --background: var(--ion-color--dark);
+    }
+
+    &:focus {
+      outline: 2px solid var(--ion-color-);
+      outline-offset: 4px;
+      box-shadow: 0 0 0 4px rgba(0, 94, 162, 0.2);
+    }
+
+    &[disabled] {
+      --background: var(--corporate-gray-30);
+      --color: var(--corporate-gray-60);
+      opacity: 1; // USWDS shows disabled state with color, not opacity
+    }
+
+    // Government button color variants
+    &[color="secondary"] {
+      --background: var(--corporate-secondary);
+
+      &:hover {
+        --background: var(--corporate-secondary-dark);
+      }
+    }
+
+    &[color="success"] {
+      --background: var(--corporate-accent);
+
+      &:hover {
+        --background: var(--corporate-accent-dark);
+      }
+    }
+
+    &[color="warning"] {
+      --background: var(--corporate-warning);
+      --color: var(--corporate-gray-90);
+
+      &:hover {
+        --background: var(--corporate-warning-dark);
+      }
+    }
+
+    &[color="danger"] {
+      --background: var(--corporate-danger);
+
+      &:hover {
+        --background: var(--corporate-danger-dark);
+      }
+    }
+  }
+}
+
+// US Government Official Form Input Styling (USWDS)
+ion-input,
+ion-textarea,
+ion-select {
+  --border-radius: 4px; // USWDS standard border radius
+  --border-color: var(--corporate-gray-60);
+  --border-width: 1px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  --background: white;
+  --color: var(--corporate-gray-90);
+  font-family: var(--ion-font-family);
+  font-size: 1rem;
+
+  // USWDS focus state with government blue
+  &.ion-focused {
+    --border-color: var(--ion-color-);
+    --border-width: 2px;
+    outline: 2px solid var(--ion-color-);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(0, 94, 162, 0.2);
+  }
+
+  // Error state styling
+  &.ion-invalid {
+    --border-color: var(--corporate-danger);
+    --border-width: 2px;
+  }
+
+  // Disabled state
+  &.ion-disabled {
+    --background: var(--corporate-gray-5);
+    --color: var(--corporate-gray-50);
+    --border-color: var(--corporate-gray-30);
+  }
+}
+
+// Form labels following USWDS
+ion-label {
+  font-weight: 700; // USWDS label weight
+  color: var(--corporate-gray-90);
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+// US Government Searchbar Styling (Enhanced Contrast)
+ion-searchbar {
+  --background: #ffffff;
+  --color: var(--corporate-gray-90);
+  --placeholder-color: var(--corporate-gray-60);
+  --border-radius: 4px;
+  --box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --border: 2px solid var(--corporate-gray-30);
+
+  // Enhanced text contrast
+  .searchbar-input {
+    color: var(--corporate-gray-90) !important;
+    background: #ffffff !important;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 12px 16px;
+  }
+
+  // Placeholder text with better contrast
+  .searchbar-input::placeholder {
+    color: var(--corporate-gray-60) !important;
+    font-weight: 400;
+  }
+
+  // Search icon styling
+  .searchbar-search-icon {
+    color: var(--corporate-gray-60) !important;
+    width: 20px;
+    height: 20px;
+  }
+
+  // Clear button styling
+  .searchbar-clear-button {
+    color: var(--corporate-gray-60) !important;
+
+    &:hover {
+      color: var(--ion-color-) !important;
+    }
+  }
+
+  // Focus state with government blue
+  &.searchbar-has-focus {
+    --border: 2px solid var(--ion-color-);
+    --box-shadow: 0 0 0 3px rgba(0, 94, 162, 0.2);
+
+    .searchbar-input {
+      color: var(--corporate-gray-90) !important;
+    }
+
+    .searchbar-search-icon {
+      color: var(--ion-color-) !important;
+    }
+  }
+
+  // Disabled state
+  &.searchbar-disabled {
+    --background: var(--corporate-gray-10);
+    --color: var(--corporate-gray-50);
+    --border: 2px solid var(--corporate-gray-20);
+    opacity: 1; // Use color changes instead of opacity
+  }
+}
+
+// Helper text styling
+.form-helper-text {
+  font-size: 0.875rem;
+  color: var(--corporate-gray-70);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+// Error text styling
+.form-error-text {
+  font-size: 0.875rem;
+  color: var(--corporate-danger);
+  margin-top: 4px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+// US Government Official Header/Toolbar Styling
+ion-toolbar {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --background: var(--ion-color-); // USWDS Blue-60v for better contrast
+  --color: white;
+  --border-color: var(--ion-color--dark);
+  border-bottom: 4px solid var(--ion-color--dark); // USWDS accent border
+
+  ion-title {
+    font-weight: 700; // USWDS header weight
+    letter-spacing: normal;
+    color: white !important; // Ensure white text for maximum contrast
+    font-family: 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; // USWDS body font for better readability
+    font-size: 1.25rem; // Slightly smaller for better proportions
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); // Subtle shadow for enhanced readability
+  }
+
+  ion-button[fill="clear"] {
+    --color: white;
+    --color-activated: rgba(255, 255, 255, 0.8);
+    --border-radius: 4px;
+
+    &:hover {
+      --background: rgba(255, 255, 255, 0.1);
+    }
+
+    &:focus {
+      outline: 2px solid white;
+      outline-offset: 2px;
+    }
+  }
+
+  // Government seal or logo area styling
+  .toolbar-logo {
+    height: 32px;
+    width: auto;
+    margin-right: 16px;
+  }
+}
+
+// Dark mode toolbar adjustments
+@media (prefers-color-scheme: dark) {
+  ion-toolbar {
+    --background: var(--ion-color-);
+    --color: white;
+
+    ion-title {
+      color: white !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); // Enhanced shadow for dark mode
+    }
+
+    ion-button[fill="clear"] {
+      --color: white;
+    }
+  }
+}
+
+// US Government Official Badge/Chip Styling (USWDS Tags)
+ion-chip {
+  --border-radius: 4px; // USWDS standard border radius
+  font-weight: 700; // USWDS badge weight
+  font-size: 0.75rem; // USWDS small text
+  letter-spacing: 0.05em; // USWDS badge letter spacing
+  --background: var(--corporate-gray-10);
+  --color: var(--corporate-gray-80);
+  border: 1px solid var(--corporate-gray-30);
+  box-shadow: none; // USWDS badges don't use shadows
+  text-transform: uppercase; // USWDS badge style
+  padding: 4px 8px;
+  min-height: auto;
+
+  // Government status colors following USWDS
+  &.chip-success {
+    --background: var(--corporate-accent);
+    --color: white;
+    border-color: var(--corporate-accent-dark);
+  }
+
+  &.chip-warning {
+    --background: var(--corporate-warning);
+    --color: var(--corporate-gray-90);
+    border-color: var(--corporate-warning-dark);
+  }
+
+  &.chip-danger {
+    --background: var(--corporate-danger);
+    --color: white;
+    border-color: var(--corporate-danger-dark);
+  }
+
+  &.chip-info {
+    --background: var(--ion-color-);
+    --color: white;
+    border-color: var(--ion-color--dark);
+  }
+
+  // Ensure chips are accessible with proper contrast
+  &[style*="background"] {
+    color: white !important;
+    font-weight: 700 !important;
+    border: 1px solid rgba(0, 0, 0, 0.2) !important;
+  }
+}
+
+// Loading and State Indicators
+.loading-overlay {
+  backdrop-filter: blur(8px);
+}
+
+// Smooth Transitions
+* {
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+// Professional Scrollbar (WebKit)
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ion-color-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ion-color-medium);
+  border-radius: 3px;
+
+  &:hover {
+    background: var(--ion-color-primary);
+  }
+}
+
+// Focus Styles for Accessibility
+*:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+// Print Styles
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  ion-card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}
+
+// US Government Background Consistency
+ion-content {
+  --background: var(--usgov-background-primary);
+  background: var(--usgov-background-primary);
+}
+
+ion-app {
+  background: var(--usgov-background-primary);
+}
+
+body {
+  background: var(--usgov-background-primary);
+}
+
+// Ensure all page content areas use government background
+.content-container,
+.dashboard-content,
+.word-count-content,
+.custom-metrics-content,
+.historical-changes-content,
+.checksum-content {
+  background: var(--usgov-background-primary);
+}
+
+// Dark mode government background consistency
+@media (prefers-color-scheme: dark) {
+  ion-content {
+    --background: var(--usgov-background-primary);
+    background: var(--usgov-background-primary);
+  }
+
+  ion-app {
+    background: var(--usgov-background-primary);
+  }
+
+  body {
+    background: var(--usgov-background-primary);
+  }
+
+  .content-container,
+  .dashboard-content,
+  .word-count-content,
+  .custom-metrics-content,
+  .historical-changes-content,
+  .checksum-content {
+    background: var(--usgov-background-primary);
+  }
+}
+
+// High Contrast Mode Support
+@media (prefers-contrast: high) {
+  ion-card {
+    border-width: 2px;
+  }
+
+  ion-button {
+    --border-width: 2px;
+  }
+}
+
+// US Government Pseudo-element Consistency
+*::before,
+*::after,
+*:before,
+*:after {
+  // Ensure all pseudo-elements use government colors
+  border-color: var(--corporate-gray-20) !important;
+
+  // If background is set, use government colors
+  &[style*="background-color"] {
+    background-color: var(--ion-color-) !important;
+  }
+}
+
+// Ionic component pseudo-elements
+ion-item::after,
+ion-card::after,
+ion-button::after,
+ion-chip::after,
+ion-badge::after,
+.item::after,
+.card::after,
+.button::after {
+  border-color: var(--corporate-gray-20) !important;
+  background-color: transparent !important;
+}
+
+// List item separators and borders
+ion-item:after,
+.item:after {
+  border-color: var(--corporate-gray-20) !important;
+}
+
+// Ion-item inner element styling for government compliance
+ion-item {
+  --background: #ffffff;
+  --color: var(--corporate-gray-90);
+  --border-color: var(--corporate-gray-20);
+  --inner-border-width: 0 0 1px 0;
+  --inner-box-shadow: none;
+  --padding-start: 16px;
+  --padding-end: 16px;
+
+  .item-inner {
+    background: transparent !important;
+    color: var(--corporate-gray-90) !important;
+    border-color: var(--corporate-gray-20) !important;
+  }
+}
+
+// Ion-label styling within items
+ion-item ion-label {
+  color: var(--corporate-gray-90) !important;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--corporate-gray-90) !important;
+  }
+
+  p {
+    color: var(--corporate-gray-70) !important;
+  }
+}
+
+// Agency item and list item specific styling
+.agency-item,
+.metrics-card ion-item,
+.historical-item,
+.data-item {
+  --background: #ffffff;
+  --color: var(--corporate-gray-90);
+  --border-color: var(--corporate-gray-20);
+
+  ion-label {
+    color: var(--corporate-gray-90) !important;
+
+    h3,
+    .agency-name {
+      color: var(--corporate-gray-90) !important;
+    }
+
+    p,
+    .agency-size,
+    .metric-label {
+      color: var(--corporate-gray-70) !important;
+    }
+  }
+}
+
+// Button focus rings and outlines
+ion-button:focus::after,
+ion-button:focus:after {
+  border-color: var(--ion-color-) !important;
+  background-color: rgba(0, 94, 162, 0.1) !important;
+}
+
+// Progress bar pseudo-elements
+ion-progress-bar::after,
+ion-progress-bar:after {
+  background-color: var(--ion-color-) !important;
+}
+
+// Searchbar pseudo-elements and enhanced visibility
+ion-searchbar::after,
+ion-searchbar:after {
+  border-color: var(--corporate-gray-30) !important;
+}
+
+// Additional searchbar contrast enforcement
+ion-searchbar input,
+ion-searchbar .searchbar-input-container input {
+  color: var(--corporate-gray-90) !important;
+  background-color: #ffffff !important;
+  font-weight: 500 !important;
+}
+
+// Search icon and clear button visibility
+ion-searchbar ion-icon {
+  color: var(--corporate-gray-60) !important;
+}
+
+ion-searchbar:focus-within ion-icon {
+  color: var(--ion-color-) !important;
+}
+
+// Range slider pseudo-elements
+ion-range::after,
+ion-range:after {
+  background-color: var(--ion-color-) !important;
+}
+
+// Checkbox and radio pseudo-elements
+ion-checkbox::after,
+ion-radio::after,
+ion-checkbox:after,
+ion-radio:after {
+  border-color: var(--ion-color-) !important;
+  background-color: var(--ion-color-) !important;
+}
+
+// Toggle pseudo-elements
+ion-toggle::after,
+ion-toggle:after {
+  background-color: var(--ion-color-) !important;
+}
+
+// Reduced Motion Support
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
